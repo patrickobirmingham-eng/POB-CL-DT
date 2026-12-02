@@ -705,7 +705,7 @@
   ],
   "trade_count": 6,
   "starting_equity": 1047344.8,
-  "flattened": false,
+  "flattened": true,
   "notional_deployed_today": 599375.29,
   "trade_meta": {
     "PCAR": {
@@ -747,9 +747,15 @@
   },
   "breakeven_moved": [
     "CEG",
+    "FER",
     "PCAR"
   ],
-  "last_tightened_at": {},
+  "last_tightened_at": {
+    "CEG": "2026-12-02T15:40:31.481277-05:00",
+    "FER": "2026-12-02T15:40:31.481277-05:00",
+    "ORLY": "2026-12-02T15:40:31.481277-05:00",
+    "WMT": "2026-12-02T14:55:02.926976-05:00"
+  },
   "ai_vetoed": [],
   "ai_context_version": 2,
   "momentum_done": [
@@ -758,6 +764,12 @@
     "11:00",
     "11:30",
     "12:00",
-    "12:30"
+    "12:30",
+    "13:00",
+    "13:30",
+    "14:00",
+    "14:30",
+    "15:00",
+    "15:30"
   ]
 }
