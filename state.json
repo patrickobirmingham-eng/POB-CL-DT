@@ -698,7 +698,7 @@
   ],
   "trade_count": 6,
   "starting_equity": 1057209.2,
-  "flattened": false,
+  "flattened": true,
   "notional_deployed_today": 569092.6050000001,
   "trade_meta": {
     "INTU": {
@@ -743,7 +743,10 @@
     "SNDK",
     "TMUS"
   ],
-  "last_tightened_at": {},
+  "last_tightened_at": {
+    "FAST": "2026-12-04T15:41:18.049917-05:00",
+    "SNDK": "2026-12-04T15:41:18.049917-05:00"
+  },
   "ai_vetoed": [],
   "ai_context_version": 2,
   "momentum_done": [
@@ -752,6 +755,12 @@
     "11:00",
     "11:30",
     "12:00",
-    "12:30"
+    "12:30",
+    "13:00",
+    "13:30",
+    "14:00",
+    "14:30",
+    "15:00",
+    "15:30"
   ]
 }
