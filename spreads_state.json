@@ -14,10 +14,10 @@
       "credit": 0.73,
       "delta": 0.185,
       "opened_at": "2026-11-17",
-      "last_cost": 0.74,
-      "cost_price": 87.15,
-      "last_price": 87.15,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 0.82,
+      "cost_price": 86.19,
+      "last_price": 86.19,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "RDDT-2026-12-24-80-101718": {
@@ -34,10 +34,10 @@
       "credit": 0.52,
       "delta": 0.188,
       "opened_at": "2026-11-19",
-      "last_cost": 0.24,
-      "cost_price": 96.32,
-      "last_price": 96.32,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 0.31,
+      "cost_price": 95.87,
+      "last_price": 95.87,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "SMH-2026-12-24-365-101752": {
@@ -54,10 +54,10 @@
       "credit": 2.35,
       "delta": 0.177,
       "opened_at": "2026-11-20",
-      "last_cost": 2.08,
-      "cost_price": 424.07,
-      "last_price": 424.07,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 2.27,
+      "cost_price": 423.07,
+      "last_price": 423.07,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "COIN-2026-12-24-85-121917": {
@@ -74,10 +74,10 @@
       "credit": 1.11,
       "delta": 0.165,
       "opened_at": "2026-11-20",
-      "last_cost": 1.54,
-      "cost_price": 97.85,
-      "last_price": 97.85,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 1.65,
+      "cost_price": 96.5,
+      "last_price": 96.5,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "TEAM-2026-12-31-125-141619": {
@@ -94,10 +94,10 @@
       "credit": 1.5,
       "delta": 0.197,
       "opened_at": "2026-11-25",
-      "last_cost": 2.52,
-      "cost_price": 140.0,
-      "last_price": 140.0,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 1.58,
+      "cost_price": 138.53,
+      "last_price": 138.53,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "VST-2026-12-31-105-141703": {
@@ -116,8 +116,8 @@
       "opened_at": "2026-11-25",
       "last_cost": 0.51,
       "cost_price": 127.87,
-      "last_price": 128.41,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_price": 128.4,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "META-2026-12-31-545-095108": {
@@ -134,10 +134,10 @@
       "credit": 2.3,
       "delta": 0.16,
       "opened_at": "2026-11-27",
-      "last_cost": 0.9,
-      "cost_price": 659.635,
-      "last_price": 659.635,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 0.91,
+      "cost_price": 660.81,
+      "last_price": 660.81,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "VRT-2027-01-08-155-141736": {
@@ -154,10 +154,10 @@
       "credit": 1.78,
       "delta": 0.182,
       "opened_at": "2026-11-30",
-      "last_cost": 4.09,
-      "cost_price": 172.315,
-      "last_price": 172.315,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 3.88,
+      "cost_price": 171.97,
+      "last_price": 171.97,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "HOOD-2027-01-08-62-100904": {
@@ -175,9 +175,9 @@
       "delta": 0.178,
       "opened_at": "2026-12-01",
       "last_cost": 1.54,
-      "cost_price": 68.52,
-      "last_price": 68.52,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "cost_price": 68.56,
+      "last_price": 68.56,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "BE-2027-01-08-170-100801": {
@@ -194,10 +194,10 @@
       "credit": 1.7,
       "delta": 0.147,
       "opened_at": "2026-12-01",
-      "last_cost": 4.96,
-      "cost_price": 187.91,
-      "last_price": 187.91,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 5.15,
+      "cost_price": 186.44,
+      "last_price": 186.44,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "RKLB-2027-01-08-45-100949": {
@@ -214,10 +214,10 @@
       "credit": 0.7,
       "delta": 0.153,
       "opened_at": "2026-12-01",
-      "last_cost": 1.34,
-      "cost_price": 54.76,
-      "last_price": 54.76,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 1.2,
+      "cost_price": 54.315,
+      "last_price": 54.315,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "NBIS-2027-01-08-75-102205": {
@@ -235,30 +235,10 @@
       "delta": 0.147,
       "opened_at": "2026-12-01",
       "last_cost": 2.39,
-      "cost_price": 91.57,
-      "last_price": 91.57,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "cost_price": 91.22,
+      "last_price": 91.22,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
-    },
-    "ARM-2027-01-08-145-095113": {
-      "id": "ARM-2027-01-08-145-095113",
-      "symbol": "ARM",
-      "sector": "Chips",
-      "short": "ARM270108P00145000",
-      "long": "ARM270108P00130000",
-      "short_strike": 145.0,
-      "long_strike": 130.0,
-      "width": 15.0,
-      "expiration": "2027-01-08",
-      "qty": 3,
-      "credit": 1.44,
-      "delta": 0.161,
-      "opened_at": "2026-12-02",
-      "last_cost": 5.25,
-      "cost_price": 150.525,
-      "last_price": 150.525,
-      "last_checked": "2026-12-08T10:00:55-05:00",
-      "stop_hits": 1
     },
     "GOOGL-2027-01-08-270-095300": {
       "id": "GOOGL-2027-01-08-270-095300",
@@ -274,10 +254,10 @@
       "credit": 1.38,
       "delta": 0.181,
       "opened_at": "2026-12-02",
-      "last_cost": 2.7,
-      "cost_price": 286.39,
-      "last_price": 286.39,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 3.21,
+      "cost_price": 286.84,
+      "last_price": 286.84,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "SNDK-2027-01-08-70-100514": {
@@ -294,10 +274,10 @@
       "credit": 1.5,
       "delta": 0.174,
       "opened_at": "2026-12-02",
-      "last_cost": 1.85,
-      "cost_price": 87.96,
-      "last_price": 87.96,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 1.92,
+      "cost_price": 88.46,
+      "last_price": 88.46,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "AAOI-2027-01-08-33-140300": {
@@ -314,11 +294,11 @@
       "credit": 0.7,
       "delta": 0.189,
       "opened_at": "2026-12-02",
-      "last_cost": 2.59,
-      "cost_price": 34.73,
-      "last_price": 34.73,
-      "last_checked": "2026-12-08T10:00:55-05:00",
-      "stop_hits": 0
+      "last_cost": 2.49,
+      "cost_price": 34.285,
+      "last_price": 34.285,
+      "last_checked": "2026-12-08T10:15:40-05:00",
+      "stop_hits": 1
     },
     "PANW-2027-01-08-400-122108": {
       "id": "PANW-2027-01-08-400-122108",
@@ -334,10 +314,10 @@
       "credit": 2.9,
       "delta": 0.168,
       "opened_at": "2026-12-03",
-      "last_cost": 4.03,
-      "cost_price": 468.27,
-      "last_price": 468.27,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 4.08,
+      "cost_price": 468.165,
+      "last_price": 468.165,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "DDOG-2027-01-15-155-095018": {
@@ -354,10 +334,10 @@
       "credit": 1.45,
       "delta": 0.198,
       "opened_at": "2026-12-07",
-      "last_cost": 2.08,
-      "cost_price": 190.33,
-      "last_price": 190.33,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 1.58,
+      "cost_price": 189.85,
+      "last_price": 189.85,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "FTNT-2027-01-15-155-095121": {
@@ -374,10 +354,10 @@
       "credit": 1.19,
       "delta": 0.189,
       "opened_at": "2026-12-07",
-      "last_cost": 1.54,
-      "cost_price": 179.065,
-      "last_price": 179.065,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 1.72,
+      "cost_price": 179.06,
+      "last_price": 179.06,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
     },
     "MRNA-2027-01-15-200-094853": {
@@ -394,31 +374,39 @@
       "credit": 2.2,
       "delta": 0.177,
       "opened_at": "2026-12-08",
-      "last_cost": 2.99,
-      "cost_price": 250.79,
-      "last_price": 250.79,
-      "last_checked": "2026-12-08T10:00:55-05:00",
+      "last_cost": 2.76,
+      "cost_price": 252.93,
+      "last_price": 252.93,
+      "last_checked": "2026-12-08T10:15:40-05:00",
       "stop_hits": 0
+    },
+    "STX-2027-01-15-410-101807": {
+      "id": "STX-2027-01-15-410-101807",
+      "symbol": "STX",
+      "sector": "Memory",
+      "short": "STX270115P00410000",
+      "long": "STX270115P00390000",
+      "short_strike": 410.0,
+      "long_strike": 390.0,
+      "width": 20.0,
+      "expiration": "2027-01-15",
+      "qty": 2,
+      "credit": 3.0,
+      "delta": 0.183,
+      "opened_at": "2026-12-08"
     }
   },
   "pending": {
-    "d781f4d4-f6ae-4631-8a0f-4536c85a8687": {
-      "kind": "close",
-      "spread_id": "RDDT-2026-12-24-80-101718",
-      "reason": "target",
-      "price": 0.2400000000000001,
-      "symbol": "RDDT"
-    },
-    "baf972e5-79a9-42fb-9528-6a133715d95d": {
+    "e3a977af-d1f3-4317-86e9-bbaa838c852a": {
       "kind": "close",
       "spread_id": "META-2026-12-31-545-095108",
       "reason": "target",
-      "price": 0.9049999999999998,
+      "price": 0.9100000000000001,
       "symbol": "META"
     }
   },
   "day": "2026-12-08",
-  "opened_today": 1,
+  "opened_today": 2,
   "events": [
     {
       "at": "2026-10-14T09:50:28-04:00",
@@ -1349,746 +1337,758 @@
       "at": "2026-12-08T10:00:56-05:00",
       "kind": "open",
       "text": "MRNA 200/185 put x3 exp 2027-01-15 credit $2.20 (delta 0.177)"
+    },
+    {
+      "at": "2026-12-08T10:17:06-05:00",
+      "kind": "stop",
+      "text": "ARM 145/130 x3 closed at $6.20 (credit $1.44) P&L $-1,428"
+    },
+    {
+      "at": "2026-12-08T10:18:50-05:00",
+      "kind": "open",
+      "text": "STX 410/390 put x2 exp 2027-01-15 credit $3.00 (delta 0.183)"
     }
   ],
   "skipped": [
     {
       "symbol": "AAOI",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (16% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "AAPL",
-      "reason": "good candidate (9% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (7% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "ABBV",
-      "reason": "no long strike in width range",
-      "at": "09:45"
+      "reason": "no strike with delta 0.12-0.2 on 2027-01-15",
+      "at": "10:15"
     },
     {
       "symbol": "ADBE",
       "reason": "earnings 2026-12-09 before any 30-45 day expiration",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "ADI",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "ADSK",
-      "reason": "options too thinly traded (mid credit $1.65, but only $0.15 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.31, but only $0.20 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "ALAB",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.07, but only $0.28 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "AMAT",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (18% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "AMD",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (13% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "AMGN",
-      "reason": "options too thinly traded (mid credit $3.06, but only $1.48 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.70, but only $1.75 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "AMR",
-      "reason": "options too thinly traded (mid credit $1.12, but only $0.00 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.31, but only $0.21 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "AMZN",
-      "reason": "good candidate (9% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (11% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "ANET",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "ARM",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "stopped out earlier today - no re-open until tomorrow",
+      "at": "10:15"
     },
     {
       "symbol": "ASML",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.93, but only $2.10 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "AVGO",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "earnings 2026-12-09 before any 30-45 day expiration",
+      "at": "10:15"
     },
     {
       "symbol": "AZN",
-      "reason": "options too thinly traded (mid credit $1.29, but only $0.70 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.05, but only $0.54 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "BE",
-      "reason": "good candidate (20% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (17% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "BWET",
-      "reason": "options too thinly traded (mid credit $5.68, but only $-10.54 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $6.79, but only $-9.24 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "CAH",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "CAT",
-      "reason": "options too thinly traded (mid credit $3.21, but only $0.63 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "CBRS",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (18% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "CDNS",
-      "reason": "options too thinly traded (mid credit $3.21, but only $-0.09 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "credit $-0.31 under 5% of $15 width",
+      "at": "10:15"
     },
     {
       "symbol": "CEG",
       "reason": "good candidate (14% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "CLS",
-      "reason": "options too thinly traded (mid credit $2.09, but only $-0.02 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.01, but only $0.37 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "COHR",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.70, but only $1.26 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "COIN",
-      "reason": "good candidate (12% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (13% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "COST",
       "reason": "earnings 2026-12-10 before any 30-45 day expiration",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "CRDO",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "CRM",
       "reason": "good candidate (10% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "CRWD",
-      "reason": "good candidate (15% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "CRWV",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "CSCO",
-      "reason": "good candidate (7% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (8% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "CVX",
       "reason": "good candidate (7% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "DAL",
       "reason": "earnings 2027-01-12 before expiration 2027-01-15",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "DDOG",
-      "reason": "options too thinly traded (mid credit $2.36, but only $0.34 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (20% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "DE",
-      "reason": "options too thinly traded (mid credit $2.86, but only $0.30 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $4.01, but only $2.26 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "DELL",
-      "reason": "good candidate (17% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "DIA",
       "reason": "good candidate (6% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "EFA",
-      "reason": "credit $-1.48 under 5% of $12 width",
-      "at": "09:45"
+      "reason": "credit $0.46 under 5% of $13 width",
+      "at": "10:15"
     },
     {
       "symbol": "ETN",
-      "reason": "options too thinly traded (mid credit $1.91, but only $0.39 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.06, but only $0.53 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "FTNT",
-      "reason": "good candidate (16% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (15% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "GDX",
-      "reason": "good candidate (11% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "GE",
-      "reason": "good candidate (13% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.53, but only $0.72 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "GEV",
-      "reason": "options too thinly traded (mid credit $4.61, but only $0.85 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.73, but only $0.23 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "GILD",
-      "reason": "options too thinly traded (mid credit $1.23, but only $0.71 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (10% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "GLD",
-      "reason": "good candidate (8% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (9% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "GLW",
-      "reason": "good candidate (16% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "GOOGL",
-      "reason": "good candidate (11% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "GS",
-      "reason": "options too thinly traded (mid credit $3.97, but only $1.33 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "HCA",
-      "reason": "options too thinly traded (mid credit $2.90, but only $-0.71 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.07, but only $-0.46 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "HD",
       "reason": "good candidate (8% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "HOOD",
       "reason": "good candidate (12% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "HUBS",
-      "reason": "options too thinly traded (mid credit $1.25, but only $-2.23 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.25, but only $0.74 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "HUM",
-      "reason": "options too thinly traded (mid credit $4.67, but only $1.59 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.67, but only $0.59 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "IBB",
-      "reason": "options too thinly traded (mid credit $1.30, but only $0.50 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.17, but only $0.66 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "IBM",
-      "reason": "good candidate (10% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (11% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "IDCC",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "IDXX",
-      "reason": "credit $0.87 under 5% of $20 width",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.03, but only $-5.64 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "IGV",
       "reason": "good candidate (7% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "INTC",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (10% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "INTU",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "IREN",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "credit $0.24 under 5% of $7 width",
+      "at": "10:15"
     },
     {
       "symbol": "ISRG",
-      "reason": "options too thinly traded (mid credit $3.55, but only $2.04 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.39, but only $1.73 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "IVV",
-      "reason": "options too thinly traded (mid credit $2.81, but only $-0.42 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.59, but only $-0.42 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "IWM",
-      "reason": "good candidate (8% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (6% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "JBL",
       "reason": "earnings 2026-12-16 before any 30-45 day expiration",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "JNJ",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "JPM",
       "reason": "earnings 2027-01-14 before expiration 2027-01-15",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "KEYS",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "no long strike in width range",
+      "at": "10:15"
     },
     {
       "symbol": "KLAC",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.19, but only $1.20 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "LITE",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $6.01, but only $0.55 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "LLY",
-      "reason": "good candidate (17% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.48, but only $-0.29 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "LMT",
-      "reason": "options too thinly traded (mid credit $3.20, but only $1.09 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.13, but only $1.60 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "LRCX",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.85, but only $0.94 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "LSCC",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.91, but only $1.10 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "MDB",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "MPC",
-      "reason": "good candidate (15% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (16% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "MPWR",
-      "reason": "options too thinly traded (mid credit $5.39, but only $-6.95 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.85, but only $-8.17 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "MRK",
-      "reason": "good candidate (9% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (7% of width) but today's limit is reached",
+      "at": "10:15"
+    },
+    {
+      "symbol": "MRNA",
+      "reason": "good candidate (19% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "MRVL",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "MSFT",
-      "reason": "good candidate (10% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (11% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "MSTR",
-      "reason": "good candidate (11% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (15% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "MU",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "earnings 2026-12-17 before any 30-45 day expiration",
+      "at": "10:15"
     },
     {
       "symbol": "NBIS",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (17% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "NET",
-      "reason": "good candidate (19% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (13% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "NOW",
-      "reason": "options too thinly traded (mid credit $1.15, but only $0.60 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (11% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "NTAP",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (13% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "NVDA",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "NVS",
-      "reason": "options too thinly traded (mid credit $0.64, but only $0.35 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (6% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "OIH",
-      "reason": "options too thinly traded (mid credit $2.62, but only $0.09 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.43, but only $-0.20 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "OKTA",
-      "reason": "options too thinly traded (mid credit $2.74, but only $0.64 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.29, but only $0.25 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "ONC",
-      "reason": "options too thinly traded (mid credit $2.28, but only $0.06 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.96, but only $-1.27 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "ORCL",
       "reason": "earnings 2026-12-14 before any 30-45 day expiration",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "P",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (16% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "PANW",
-      "reason": "good candidate (16% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (19% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "PEP",
       "reason": "no strike with delta 0.12-0.2 on 2027-01-15",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "PG",
-      "reason": "good candidate (6% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "credit $0.63 under 5% of $15 width",
+      "at": "10:15"
     },
     {
       "symbol": "PLTR",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "PSX",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "QCOM",
-      "reason": "good candidate (14% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (9% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "QQQ",
-      "reason": "good candidate (10% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (9% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "RDDT",
-      "reason": "good candidate (15% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (16% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "RKLB",
-      "reason": "good candidate (12% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (11% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "RTX",
       "reason": "good candidate (7% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "SAP",
-      "reason": "good candidate (9% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (11% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SHOP",
-      "reason": "good candidate (10% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SHW",
-      "reason": "options too thinly traded (mid credit $1.65, but only $0.81 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (11% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SIMO",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $3.13, but only $1.67 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "SKHY",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SLV",
-      "reason": "good candidate (6% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (7% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SMCI",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (10% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SMH",
-      "reason": "good candidate (13% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SNDK",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (17% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SNOW",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "SNPS",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "earnings 2026-12-08 before any 30-45 day expiration",
+      "at": "10:15"
     },
     {
       "symbol": "SOXX",
-      "reason": "good candidate (16% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "SPY",
       "reason": "good candidate (7% of width) but today's limit is reached",
-      "at": "09:45"
-    },
-    {
-      "symbol": "STX",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "TEAM",
-      "reason": "options too thinly traded (mid credit $2.21, but only $0.27 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.23, but only $0.46 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "TER",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.78, but only $0.24 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "TRGP",
-      "reason": "options too thinly traded (mid credit $1.75, but only $-0.21 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.89, but only $0.63 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "TRV",
-      "reason": "options too thinly traded (mid credit $3.01, but only $1.39 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.35, but only $-0.64 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "TSLA",
-      "reason": "good candidate (11% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (13% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "TSM",
-      "reason": "good candidate (10% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "TTWO",
-      "reason": "options too thinly traded (mid credit $1.93, but only $1.16 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (15% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "TWLO",
-      "reason": "options too thinly traded (mid credit $1.51, but only $0.53 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (16% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "TXN",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "good candidate (14% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "UAL",
       "reason": "good candidate (9% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "UNH",
       "reason": "good candidate (9% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "V",
-      "reason": "good candidate (7% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (6% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "VEEV",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "VLO",
-      "reason": "options too thinly traded (mid credit $3.47, but only $1.92 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (12% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "VOO",
-      "reason": "options too thinly traded (mid credit $2.54, but only $1.30 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.53, but only $1.26 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "VRT",
       "reason": "good candidate (13% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "VRTX",
-      "reason": "credit $-0.44 under 5% of $30 width",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $2.33, but only $-2.73 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "VST",
-      "reason": "options too thinly traded (mid credit $1.40, but only $0.73 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (11% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "VTI",
-      "reason": "options too thinly traded (mid credit $1.67, but only $0.70 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "good candidate (8% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "WDAY",
-      "reason": "options too thinly traded (mid credit $1.93, but only $-0.25 selling at the bid / buying at the ask)",
-      "at": "09:45"
+      "reason": "options too thinly traded (mid credit $1.48, but only $0.11 selling at the bid / buying at the ask)",
+      "at": "10:15"
     },
     {
       "symbol": "WDC",
-      "reason": "Chips/AI/Memory already has 4 open spreads (cap 4)",
-      "at": "09:45"
+      "reason": "no long strike in width range",
+      "at": "10:15"
     },
     {
       "symbol": "WMT",
-      "reason": "good candidate (5% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "no strike with delta 0.12-0.2 on 2027-01-15",
+      "at": "10:15"
     },
     {
       "symbol": "XBI",
-      "reason": "good candidate (12% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (10% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "XLK",
-      "reason": "good candidate (8% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (10% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "XLV",
-      "reason": "good candidate (7% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (8% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "XOM",
       "reason": "good candidate (7% of width) but today's limit is reached",
-      "at": "09:45"
+      "at": "10:15"
     },
     {
       "symbol": "XOP",
-      "reason": "good candidate (10% of width) but today's limit is reached",
-      "at": "09:45"
+      "reason": "good candidate (9% of width) but today's limit is reached",
+      "at": "10:15"
     },
     {
       "symbol": "ZS",
       "reason": "no long strike in width range",
-      "at": "09:45"
+      "at": "10:15"
     }
   ],
   "risk_block_day": "2026-11-25",
-  "stopped_today": [],
+  "stopped_today": [
+    "ARM"
+  ],
   "down_day_block": "2026-12-07"
 }
