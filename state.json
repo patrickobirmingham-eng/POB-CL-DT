@@ -1,15 +1,755 @@
 {
-  "date": null,
-  "opening_ranges": {},
-  "traded_today": [],
-  "trade_count": 0,
-  "starting_equity": null,
+  "date": "2026-12-08",
+  "opening_ranges": {
+    "ADBE": {
+      "symbol": "ADBE",
+      "date": "2026-12-08",
+      "high": 218.0,
+      "low": 214.18,
+      "avg_volume": 334.625
+    },
+    "AMD": {
+      "symbol": "AMD",
+      "date": "2026-12-08",
+      "high": 433.36,
+      "low": 424.58,
+      "avg_volume": 5329.2
+    },
+    "ABNB": {
+      "symbol": "ABNB",
+      "date": "2026-12-08",
+      "high": 185.79,
+      "low": 183.87,
+      "avg_volume": 455.25
+    },
+    "ALNY": {
+      "symbol": "ALNY",
+      "date": "2026-12-08",
+      "high": 178.92,
+      "low": 176.97,
+      "avg_volume": 1745.5
+    },
+    "GOOGL": {
+      "symbol": "GOOGL",
+      "date": "2026-12-08",
+      "high": 290.29,
+      "low": 287.44,
+      "avg_volume": 5033.7
+    },
+    "GOOG": {
+      "symbol": "GOOG",
+      "date": "2026-12-08",
+      "high": 286.17,
+      "low": 283.57,
+      "avg_volume": 2154.4
+    },
+    "AMZN": {
+      "symbol": "AMZN",
+      "date": "2026-12-08",
+      "high": 259.52,
+      "low": 255.75,
+      "avg_volume": 12768.4
+    },
+    "AEP": {
+      "symbol": "AEP",
+      "date": "2026-12-08",
+      "high": 127.72,
+      "low": 127.405,
+      "avg_volume": 209.42857142857142
+    },
+    "AMGN": {
+      "symbol": "AMGN",
+      "date": "2026-12-08",
+      "high": 481.3,
+      "low": 478.84,
+      "avg_volume": 398.1
+    },
+    "ADI": {
+      "symbol": "ADI",
+      "date": "2026-12-08",
+      "high": 344.14,
+      "low": 341.885,
+      "avg_volume": 178.8
+    },
+    "AAPL": {
+      "symbol": "AAPL",
+      "date": "2026-12-08",
+      "high": 352.21,
+      "low": 348.17,
+      "avg_volume": 8370.8
+    },
+    "AMAT": {
+      "symbol": "AMAT",
+      "date": "2026-12-08",
+      "high": 323.59,
+      "low": 316.09,
+      "avg_volume": 1430.4
+    },
+    "APP": {
+      "symbol": "APP",
+      "date": "2026-12-08",
+      "high": 405.74,
+      "low": 387.0,
+      "avg_volume": 1065.5
+    },
+    "ARM": {
+      "symbol": "ARM",
+      "date": "2026-12-08",
+      "high": 155.95,
+      "low": 153.815,
+      "avg_volume": 2205.0
+    },
+    "ASML": {
+      "symbol": "ASML",
+      "date": "2026-12-08",
+      "high": 1352.36,
+      "low": 1341.19,
+      "avg_volume": 274.0
+    },
+    "ALAB": {
+      "symbol": "ALAB",
+      "date": "2026-12-08",
+      "high": 191.0,
+      "low": 186.17,
+      "avg_volume": 430.3
+    },
+    "ADSK": {
+      "symbol": "ADSK",
+      "date": "2026-12-08",
+      "high": 240.66,
+      "low": 237.45,
+      "avg_volume": 318.4
+    },
+    "ADP": {
+      "symbol": "ADP",
+      "date": "2026-12-08",
+      "high": 322.045,
+      "low": 320.325,
+      "avg_volume": 538.75
+    },
+    "AXON": {
+      "symbol": "AXON",
+      "date": "2026-12-08",
+      "high": 387.93,
+      "low": 382.58,
+      "avg_volume": 235.1
+    },
+    "BKR": {
+      "symbol": "BKR",
+      "date": "2026-12-08",
+      "high": 48.005,
+      "low": 47.7,
+      "avg_volume": 2461.7
+    },
+    "BKNG": {
+      "symbol": "BKNG",
+      "date": "2026-12-08",
+      "high": 151.54,
+      "low": 148.85,
+      "avg_volume": 1051.75
+    },
+    "AVGO": {
+      "symbol": "AVGO",
+      "date": "2026-12-08",
+      "high": 315.1,
+      "low": 310.68,
+      "avg_volume": 2629.2
+    },
+    "CDNS": {
+      "symbol": "CDNS",
+      "date": "2026-12-08",
+      "high": 300.21,
+      "low": 293.42,
+      "avg_volume": 905.6
+    },
+    "CTAS": {
+      "symbol": "CTAS",
+      "date": "2026-12-08",
+      "high": 221.15,
+      "low": 220.48,
+      "avg_volume": 309.0
+    },
+    "CSCO": {
+      "symbol": "CSCO",
+      "date": "2026-12-08",
+      "high": 113.75,
+      "low": 111.965,
+      "avg_volume": 3880.1
+    },
+    "CCEP": {
+      "symbol": "CCEP",
+      "date": "2026-12-08",
+      "high": 121.17,
+      "low": 120.6,
+      "avg_volume": 769.4285714285714
+    },
+    "CMCSA": {
+      "symbol": "CMCSA",
+      "date": "2026-12-08",
+      "high": 26.885,
+      "low": 26.12,
+      "avg_volume": 28245.2
+    },
+    "CEG": {
+      "symbol": "CEG",
+      "date": "2026-12-08",
+      "high": 244.685,
+      "low": 241.26,
+      "avg_volume": 361.57142857142856
+    },
+    "CPRT": {
+      "symbol": "CPRT",
+      "date": "2026-12-08",
+      "high": 28.965,
+      "low": 28.53,
+      "avg_volume": 1396.6666666666667
+    },
+    "CRWV": {
+      "symbol": "CRWV",
+      "date": "2026-12-08",
+      "high": 46.23,
+      "low": 45.01,
+      "avg_volume": 4345.9
+    },
+    "COST": {
+      "symbol": "COST",
+      "date": "2026-12-08",
+      "high": 1093.47,
+      "low": 1087.695,
+      "avg_volume": 1060.375
+    },
+    "CRWD": {
+      "symbol": "CRWD",
+      "date": "2026-12-08",
+      "high": 255.22,
+      "low": 247.54,
+      "avg_volume": 2619.0
+    },
+    "CSX": {
+      "symbol": "CSX",
+      "date": "2026-12-08",
+      "high": 51.34,
+      "low": 50.86,
+      "avg_volume": 2337.4444444444443
+    },
+    "DDOG": {
+      "symbol": "DDOG",
+      "date": "2026-12-08",
+      "high": 178.97,
+      "low": 175.82,
+      "avg_volume": 327.0
+    },
+    "DXCM": {
+      "symbol": "DXCM",
+      "date": "2026-12-08",
+      "high": 76.735,
+      "low": 75.87,
+      "avg_volume": 969.8571428571429
+    },
+    "FANG": {
+      "symbol": "FANG",
+      "date": "2026-12-08",
+      "high": 180.955,
+      "low": 180.075,
+      "avg_volume": 256.25
+    },
+    "DASH": {
+      "symbol": "DASH",
+      "date": "2026-12-08",
+      "high": 175.69,
+      "low": 170.175,
+      "avg_volume": 3267.4
+    },
+    "EXC": {
+      "symbol": "EXC",
+      "date": "2026-12-08",
+      "high": 45.84,
+      "low": 45.61,
+      "avg_volume": 481.4
+    },
+    "FAST": {
+      "symbol": "FAST",
+      "date": "2026-12-08",
+      "high": 53.215,
+      "low": 53.11,
+      "avg_volume": 546.7142857142857
+    },
+    "FER": {
+      "symbol": "FER",
+      "date": "2026-12-08",
+      "high": 61.18,
+      "low": 60.96,
+      "avg_volume": 634.6666666666666
+    },
+    "FTNT": {
+      "symbol": "FTNT",
+      "date": "2026-12-08",
+      "high": 175.19,
+      "low": 170.97,
+      "avg_volume": 980.8
+    },
+    "GEHC": {
+      "symbol": "GEHC",
+      "date": "2026-12-08",
+      "high": 84.395,
+      "low": 84.03,
+      "avg_volume": 233.83333333333334
+    },
+    "GILD": {
+      "symbol": "GILD",
+      "date": "2026-12-08",
+      "high": 172.68,
+      "low": 171.585,
+      "avg_volume": 455.8888888888889
+    },
+    "HON": {
+      "symbol": "HON",
+      "date": "2026-12-08",
+      "high": 230.99,
+      "low": 230.165,
+      "avg_volume": 288.125
+    },
+    "INTC": {
+      "symbol": "INTC",
+      "date": "2026-12-08",
+      "high": 56.34,
+      "low": 55.56,
+      "avg_volume": 7711.2
+    },
+    "INTU": {
+      "symbol": "INTU",
+      "date": "2026-12-08",
+      "high": 283.27,
+      "low": 276.93,
+      "avg_volume": 567.1111111111111
+    },
+    "ISRG": {
+      "symbol": "ISRG",
+      "date": "2026-12-08",
+      "high": 420.24,
+      "low": 417.23,
+      "avg_volume": 221.0
+    },
+    "KDP": {
+      "symbol": "KDP",
+      "date": "2026-12-08",
+      "high": 34.745,
+      "low": 34.55,
+      "avg_volume": 2973.0
+    },
+    "KLAC": {
+      "symbol": "KLAC",
+      "date": "2026-12-08",
+      "high": 144.325,
+      "low": 142.15,
+      "avg_volume": 1426.6
+    },
+    "KHC": {
+      "symbol": "KHC",
+      "date": "2026-12-08",
+      "high": 25.44,
+      "low": 25.08,
+      "avg_volume": 2808.4
+    },
+    "LRCX": {
+      "symbol": "LRCX",
+      "date": "2026-12-08",
+      "high": 194.6,
+      "low": 192.46,
+      "avg_volume": 1227.8
+    },
+    "LIN": {
+      "symbol": "LIN",
+      "date": "2026-12-08",
+      "high": 521.96,
+      "low": 519.87,
+      "avg_volume": 510.375
+    },
+    "LITE": {
+      "symbol": "LITE",
+      "date": "2026-12-08",
+      "high": 558.76,
+      "low": 551.76,
+      "avg_volume": 297.9
+    },
+    "MAR": {
+      "symbol": "MAR",
+      "date": "2026-12-08",
+      "high": 426.01,
+      "low": 424.94,
+      "avg_volume": 91.0
+    },
+    "MRVL": {
+      "symbol": "MRVL",
+      "date": "2026-12-08",
+      "high": 148.82,
+      "low": 146.92,
+      "avg_volume": 5050.6
+    },
+    "MELI": {
+      "symbol": "MELI",
+      "date": "2026-12-08",
+      "high": 1445.99,
+      "low": 1417.5,
+      "avg_volume": 257.125
+    },
+    "META": {
+      "symbol": "META",
+      "date": "2026-12-08",
+      "high": 666.64,
+      "low": 655.535,
+      "avg_volume": 12084.1
+    },
+    "MCHP": {
+      "symbol": "MCHP",
+      "date": "2026-12-08",
+      "high": 61.25,
+      "low": 60.83,
+      "avg_volume": 841.7
+    },
+    "MU": {
+      "symbol": "MU",
+      "date": "2026-12-08",
+      "high": 688.36,
+      "low": 675.93,
+      "avg_volume": 1833.2
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "date": "2026-12-08",
+      "high": 470.665,
+      "low": 460.81,
+      "avg_volume": 6798.4
+    },
+    "MSTR": {
+      "symbol": "MSTR",
+      "date": "2026-12-08",
+      "high": 66.04,
+      "low": 64.78,
+      "avg_volume": 5686.3
+    },
+    "MDLZ": {
+      "symbol": "MDLZ",
+      "date": "2026-12-08",
+      "high": 65.97,
+      "low": 65.64,
+      "avg_volume": 1547.7
+    },
+    "MPWR": {
+      "symbol": "MPWR",
+      "date": "2026-12-08",
+      "high": 1333.92,
+      "low": 1315.575,
+      "avg_volume": 95.28571428571429
+    },
+    "MNST": {
+      "symbol": "MNST",
+      "date": "2026-12-08",
+      "high": 45.14,
+      "low": 44.89,
+      "avg_volume": 632.4
+    },
+    "NBIS": {
+      "symbol": "NBIS",
+      "date": "2026-12-08",
+      "high": 93.79,
+      "low": 90.92,
+      "avg_volume": 3524.3
+    },
+    "NFLX": {
+      "symbol": "NFLX",
+      "date": "2026-12-08",
+      "high": 60.055,
+      "low": 58.975,
+      "avg_volume": 5322.7
+    },
+    "NVDA": {
+      "symbol": "NVDA",
+      "date": "2026-12-08",
+      "high": 132.91,
+      "low": 130.66,
+      "avg_volume": 35130.2
+    },
+    "NXPI": {
+      "symbol": "NXPI",
+      "date": "2026-12-08",
+      "high": 263.22,
+      "low": 261.0,
+      "avg_volume": 869.3
+    },
+    "ORLY": {
+      "symbol": "ORLY",
+      "date": "2026-12-08",
+      "high": 93.065,
+      "low": 91.67,
+      "avg_volume": 532.0
+    },
+    "ODFL": {
+      "symbol": "ODFL",
+      "date": "2026-12-08",
+      "high": 177.035,
+      "low": 176.37,
+      "avg_volume": 273.0
+    },
+    "PCAR": {
+      "symbol": "PCAR",
+      "date": "2026-12-08",
+      "high": 111.4,
+      "low": 111.11,
+      "avg_volume": 295.875
+    },
+    "PLTR": {
+      "symbol": "PLTR",
+      "date": "2026-12-08",
+      "high": 180.98,
+      "low": 178.96,
+      "avg_volume": 796.7
+    },
+    "PANW": {
+      "symbol": "PANW",
+      "date": "2026-12-08",
+      "high": 466.0,
+      "low": 458.28,
+      "avg_volume": 2173.8
+    },
+    "PAYX": {
+      "symbol": "PAYX",
+      "date": "2026-12-08",
+      "high": 116.35,
+      "low": 115.815,
+      "avg_volume": 341.3333333333333
+    },
+    "PYPL": {
+      "symbol": "PYPL",
+      "date": "2026-12-08",
+      "high": 58.095,
+      "low": 57.69,
+      "avg_volume": 1685.8
+    },
+    "PDD": {
+      "symbol": "PDD",
+      "date": "2026-12-08",
+      "high": 88.345,
+      "low": 86.44,
+      "avg_volume": 1539.0
+    },
+    "PEP": {
+      "symbol": "PEP",
+      "date": "2026-12-08",
+      "high": 136.94,
+      "low": 136.255,
+      "avg_volume": 910.7777777777778
+    },
+    "QCOM": {
+      "symbol": "QCOM",
+      "date": "2026-12-08",
+      "high": 158.01,
+      "low": 156.71,
+      "avg_volume": 2803.375
+    },
+    "REGN": {
+      "symbol": "REGN",
+      "date": "2026-12-08",
+      "high": 1032.34,
+      "low": 1027.125,
+      "avg_volume": 112.25
+    },
+    "RKLB": {
+      "symbol": "RKLB",
+      "date": "2026-12-08",
+      "high": 55.2,
+      "low": 53.795,
+      "avg_volume": 505.6
+    },
+    "ROP": {
+      "symbol": "ROP",
+      "date": "2026-12-08",
+      "high": 491.99,
+      "low": 491.99,
+      "avg_volume": 100.0
+    },
+    "ROST": {
+      "symbol": "ROST",
+      "date": "2026-12-08",
+      "high": 196.33,
+      "low": 196.16,
+      "avg_volume": 277.3333333333333
+    },
+    "SNDK": {
+      "symbol": "SNDK",
+      "date": "2026-12-08",
+      "high": 92.42,
+      "low": 90.23,
+      "avg_volume": 7316.9
+    },
+    "STX": {
+      "symbol": "STX",
+      "date": "2026-12-08",
+      "high": 516.24,
+      "low": 506.865,
+      "avg_volume": 384.85714285714283
+    },
+    "SHOP": {
+      "symbol": "SHOP",
+      "date": "2026-12-08",
+      "high": 150.01,
+      "low": 146.83,
+      "avg_volume": 1282.0
+    },
+    "SBUX": {
+      "symbol": "SBUX",
+      "date": "2026-12-08",
+      "high": 108.605,
+      "low": 107.93,
+      "avg_volume": 501.3333333333333
+    },
+    "SNPS": {
+      "symbol": "SNPS",
+      "date": "2026-12-08",
+      "high": 408.67,
+      "low": 399.715,
+      "avg_volume": 780.8
+    },
+    "TMUS": {
+      "symbol": "TMUS",
+      "date": "2026-12-08",
+      "high": 167.575,
+      "low": 165.455,
+      "avg_volume": 1104.5555555555557
+    },
+    "TTWO": {
+      "symbol": "TTWO",
+      "date": "2026-12-08",
+      "high": 234.34,
+      "low": 231.65,
+      "avg_volume": 230.16666666666666
+    },
+    "TER": {
+      "symbol": "TER",
+      "date": "2026-12-08",
+      "high": 225.23,
+      "low": 222.41,
+      "avg_volume": 687.5
+    },
+    "TSLA": {
+      "symbol": "TSLA",
+      "date": "2026-12-08",
+      "high": 361.13,
+      "low": 351.965,
+      "avg_volume": 21567.3
+    },
+    "TXN": {
+      "symbol": "TXN",
+      "date": "2026-12-08",
+      "high": 279.06,
+      "low": 276.56,
+      "avg_volume": 536.6666666666666
+    },
+    "VRTX": {
+      "symbol": "VRTX",
+      "date": "2026-12-08",
+      "high": 543.425,
+      "low": 533.52,
+      "avg_volume": 242.71428571428572
+    },
+    "WMT": {
+      "symbol": "WMT",
+      "date": "2026-12-08",
+      "high": 126.1,
+      "low": 124.915,
+      "avg_volume": 3701.9
+    },
+    "WDC": {
+      "symbol": "WDC",
+      "date": "2026-12-08",
+      "high": 304.42,
+      "low": 299.62,
+      "avg_volume": 372.0
+    },
+    "WDAY": {
+      "symbol": "WDAY",
+      "date": "2026-12-08",
+      "high": 172.56,
+      "low": 169.72,
+      "avg_volume": 526.5
+    },
+    "XEL": {
+      "symbol": "XEL",
+      "date": "2026-12-08",
+      "high": 80.84,
+      "low": 80.39,
+      "avg_volume": 2094.222222222222
+    },
+    "TRI": {
+      "symbol": "TRI",
+      "date": "2026-12-08",
+      "high": 110.99,
+      "low": 110.99,
+      "avg_volume": 199.0
+    }
+  },
+  "traded_today": [
+    "AXON",
+    "FANG",
+    "GEHC",
+    "INTU",
+    "MSFT",
+    "WDAY"
+  ],
+  "trade_count": 6,
+  "starting_equity": 1048362.88,
   "flattened": false,
-  "notional_deployed_today": 0.0,
-  "trade_meta": {},
-  "breakeven_moved": [],
+  "notional_deployed_today": 594306.8999999999,
+  "trade_meta": {
+    "INTU": {
+      "direction": "long",
+      "entry_price": 284.77,
+      "stop_price": 276.93,
+      "target_price": 300.44999999999993
+    },
+    "GEHC": {
+      "direction": "long",
+      "entry_price": 84.49,
+      "stop_price": 84.03,
+      "target_price": 85.40999999999998
+    },
+    "FANG": {
+      "direction": "long",
+      "entry_price": 181.09,
+      "stop_price": 180.075,
+      "target_price": 183.12000000000003
+    },
+    "MSFT": {
+      "direction": "long",
+      "entry_price": 471.92,
+      "stop_price": 460.81,
+      "target_price": 494.14000000000004
+    },
+    "WDAY": {
+      "direction": "long",
+      "entry_price": 173.615,
+      "stop_price": 169.72,
+      "target_price": 181.40500000000003
+    },
+    "AXON": {
+      "direction": "long",
+      "entry_price": 388.625,
+      "stop_price": 382.58,
+      "target_price": 400.71500000000003
+    }
+  },
+  "breakeven_moved": [
+    "AXON"
+  ],
   "last_tightened_at": {},
   "ai_vetoed": [],
   "ai_context_version": 2,
-  "momentum_done": []
+  "momentum_done": [
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:30",
+    "12:00",
+    "12:30"
+  ]
 }
