@@ -705,7 +705,7 @@
   ],
   "trade_count": 6,
   "starting_equity": 1045401.98,
-  "flattened": false,
+  "flattened": true,
   "notional_deployed_today": 585909.37,
   "trade_meta": {
     "CEG": {
@@ -746,7 +746,9 @@
     }
   },
   "breakeven_moved": [],
-  "last_tightened_at": {},
+  "last_tightened_at": {
+    "MCHP": "2026-12-09T15:21:04.092508-05:00"
+  },
   "ai_vetoed": [],
   "ai_context_version": 2,
   "momentum_done": [
@@ -755,6 +757,12 @@
     "11:00",
     "11:30",
     "12:00",
-    "12:30"
+    "12:30",
+    "13:00",
+    "13:30",
+    "14:00",
+    "14:30",
+    "15:00",
+    "15:30"
   ]
 }
