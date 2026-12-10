@@ -34,6 +34,7 @@ on:
           - research-momentum-intervals
           - research-momentum-take-profit
           - research-momentum-exit-checks
+          - research-momentum-timing
           - research-orb-data
           - research-orb-variants
           - research-daytrade-alts
@@ -70,6 +71,13 @@ jobs:
           path: orb_data
           key: orb-data-${{ inputs.days }}-v1
 
+      - name: Restore QQQ minute data
+        if: inputs.comparison == 'research-momentum-timing'
+        uses: actions/cache@v4
+        with:
+          path: momentum_data
+          key: momentum-qqq-v1
+
       - name: Run backtest
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
@@ -100,6 +108,11 @@ jobs:
           if [ "${{ inputs.comparison }}" = "research-momentum-take-profit" ]; then
             # Would a fixed profit target beat the trailing exit? (days input unused)
             python research_spy_momentum.py --start 2016-01-01 --symbols "${{ inputs.symbols || 'QQQ' }}" --take-profit 0.5,1,1.5,2
+            exit 0
+          fi
+          if [ "${{ inputs.comparison }}" = "research-momentum-timing" ]; then
+            # Entry/exit timing variants for QQQ momentum, 2016 to now (days input unused)
+            python research_momentum_timing.py --start 2016-01-01
             exit 0
           fi
           if [ "${{ inputs.comparison }}" = "research-momentum-exit-checks" ]; then
