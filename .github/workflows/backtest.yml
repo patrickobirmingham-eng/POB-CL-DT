@@ -36,6 +36,7 @@ on:
           - research-momentum-exit-checks
           - research-orb-data
           - research-orb-variants
+          - research-daytrade-alts
           - in-play
           - settings
           - market-filter
@@ -63,7 +64,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Restore ORB research data
-        if: startsWith(inputs.comparison, 'research-orb-')
+        if: startsWith(inputs.comparison, 'research-orb-') || inputs.comparison == 'research-daytrade-alts'
         uses: actions/cache@v4
         with:
           path: orb_data
@@ -77,6 +78,12 @@ jobs:
           if [ "${{ inputs.comparison }}" = "research-orb-data" ]; then
             # Pull regular-session minute bars for the ORB watchlist + QQQ/SPY for offline ORB research
             python research_orb_data.py --days "${{ inputs.days }}"
+            exit 0
+          fi
+          if [ "${{ inputs.comparison }}" = "research-daytrade-alts" ]; then
+            # Non-ORB day-trading approaches on the same cached minute bars
+            ls orb_data/*.npz >/dev/null 2>&1 || python research_orb_data.py --days "${{ inputs.days }}"
+            python research_daytrade_alts.py
             exit 0
           fi
           if [ "${{ inputs.comparison }}" = "research-orb-variants" ]; then
