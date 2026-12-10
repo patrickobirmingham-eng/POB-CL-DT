@@ -27,7 +27,11 @@ import glob
 import os
 from dataclasses import dataclass, replace
 
+import warnings
+
 import numpy as np
+
+warnings.filterwarnings("ignore", category=RuntimeWarning)
 import pandas as pd
 
 M = 390                      # minutes 09:30..15:59
@@ -46,6 +50,8 @@ class V:
     longs: bool = True
     shorts: bool = False
     market: str = "none"         # "none" | "qqq": longs only while QQQ is above its open and VWAP, shorts only below
+    market_move: float = 0.0     # with market="qqq": QQQ must also be this far from its open (e.g. 0.0025 = 0.25%)
+    market_exit: bool = False    # exit when QQQ crosses back through its VWAP against the trade
     rel_strength: bool = False   # longs only if the stock is beating QQQ since the open (shorts: lagging)
     min_rvol: float = 0.0        # opening-range volume vs its 14-day average (0 = off)
     stop: str = "or"             # "or": other side of the range | "mid": range midpoint | "atr": x ATR14
@@ -78,6 +84,18 @@ VARIANTS = [
     replace(BASE, name="in play: OR volume >= 2x usual", min_rvol=2.0),
     replace(BASE, name="entries until 11:30 only", cutoff=120),
     replace(BASE, name="no volume confirmation", vol_mult=0.0),
+    # round 2 (after round 1 showed long-only ORB is a bet on the day's direction: +0.19R on QQQ up days,
+    # -0.29R on down days, and that following QQQ's direction made both sides slightly positive but chop
+    # (flat) days lost -0.18R): trade only with an already-moving market, and get out when it turns.
+    replace(BASE, name="R2: both sides with QQQ, QQQ >= 0.25% from open", shorts=True, market="qqq", market_move=0.0025),
+    replace(BASE, name="R2: both sides with QQQ, QQQ >= 0.5% from open", shorts=True, market="qqq", market_move=0.005),
+    replace(BASE, name="R2: both sides with QQQ, exit when QQQ crosses VWAP", shorts=True, market="qqq", market_exit=True),
+    replace(BASE, name="R2: QQQ >= 0.25% + exit on QQQ VWAP cross", shorts=True, market="qqq", market_move=0.0025,
+            market_exit=True),
+    replace(BASE, name="R2: QQQ >= 0.25% + VWAP exit, no target", shorts=True, market="qqq", market_move=0.0025,
+            market_exit=True, target_r=0, breakeven_r=0),
+    replace(BASE, name="R2: QQQ >= 0.25% + VWAP exit + relative strength", shorts=True, market="qqq",
+            market_move=0.0025, market_exit=True, rel_strength=True),
     # the paper's 5-min "stocks in play" rules on this watchlist
     V("Paper-style: 5-min OR, in play, both sides, 10% ATR stop, hold to close", or_min=5, shorts=True,
       min_rvol=1.0, stop="atr", stop_atr=0.1, target_r=0, breakeven_r=0, vol_mult=0.0, max_pos=6),
@@ -155,6 +173,8 @@ def candidates(v, sym, bars, qqq, qqq_vwap, qqq_open):
         if v.market == "qqq":
             qc = qqq[:, :, 3]
             ok &= (qc > qqq_open[:, None]) & (qc > qqq_vwap) if side > 0 else (qc < qqq_open[:, None]) & (qc < qqq_vwap)
+            if v.market_move:
+                ok &= (q_move >= v.market_move) if side > 0 else (q_move <= -v.market_move)
         if v.rel_strength:
             ok &= (stock_move > q_move) if side > 0 else (stock_move < q_move)
         first = np.where(ok.any(1), ok.argmax(1), -1)
@@ -174,7 +194,7 @@ def candidates(v, sym, bars, qqq, qqq_vwap, qqq_open):
     return out
 
 
-def run_trade(v, t, bars):
+def run_trade(v, t, bars, qc=None, qvwap=None):
     """Simulate one trade on its day's minute bars -> (exit minute, R) or None."""
     b = bars[t["day"]]
     e = t["sig"] + 1
@@ -196,6 +216,9 @@ def run_trade(v, t, bars):
     moved_be = False
     for m in range(e, FLAT_IDX):
         bo, bh, bl = b[m, 0], b[m, 1], b[m, 2]
+        if v.market_exit and m > e and (qc[m - 1] - qvwap[m - 1]) * side < 0:
+            # QQQ closed the last minute on the wrong side of its VWAP: get out at this minute's open
+            return m, ((bo * (1 - side * v.slip)) - entry) * side / risk
         # stop first (pessimistic)
         if (side > 0 and bl <= stop) or (side < 0 and bh >= stop):
             px = min(bo, stop) if side > 0 else max(bo, stop)
@@ -238,7 +261,7 @@ def simulate(v, dates, data):
             open_until = [x for x in open_until if x > t["sig"] + 1]
             if len(open_until) >= v.max_pos:
                 continue
-            r = run_trade(v, t, data[t["sym"]])
+            r = run_trade(v, t, data[t["sym"]], qqq[d, :, 3], qv[d])
             if r is None:
                 continue
             exit_m, R = r
