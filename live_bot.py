@@ -771,6 +771,39 @@ def load_state(path: str):
     }
 
 
+def rebuild_from_broker(trading_client, day_state: dict, now) -> None:
+    """Rebuild today's ORB trade count from Alpaca when state.json has nothing for today.
+
+    The afternoon run normally picks up the morning's count from state.json, which the morning
+    run commits when it ends. On 2026-12-10 the morning runner "lost communication with the
+    server" right at 13:00, so state.json was never saved; the afternoon run started from zero,
+    took a 7th trade (CPRT at 13:04) and lost the daily-loss baseline. Every ORB entry is a
+    bracket order, so today's filled bracket parents are the trades already taken."""
+    try:
+        start = datetime.combine(now.date(), dtime(0, 0), tzinfo=ET)
+        orders = trading_client.get_orders(filter=GetOrdersRequest(
+            status=QueryOrderStatus.ALL, after=start, limit=500, nested=True))
+    except Exception as e:
+        log(f"Could not read today's orders to rebuild state ({e}); starting from zero.")
+        return
+    momentum_sym = getattr(config, "MOMENTUM_SYMBOL", "")
+    entries = [o for o in orders
+               if getattr(o, "order_class", None) == OrderClass.BRACKET
+               and float(getattr(o, "filled_qty", 0) or 0) > 0
+               and o.symbol != momentum_sym]
+    if not entries:
+        return
+    day_state["traded_today"] = {o.symbol for o in entries}
+    day_state["trade_count"] = len(entries)
+    try:
+        # The day's loss limit is measured from the prior close, not from this restart.
+        day_state["starting_equity"] = float(trading_client.get_account().last_equity)
+    except Exception:
+        pass
+    log(f"Rebuilt today's state from Alpaca: {len(entries)} ORB trades already taken "
+        f"({', '.join(sorted(day_state['traded_today']))}).")
+
+
 def save_state(path: str, day_state: dict):
     if not path:
         return
@@ -877,6 +910,7 @@ def main():
                 "trade_meta": {}, "breakeven_moved": set(), "last_tightened_at": {},
                 "ai_vetoed": set(), "momentum_done": set(),
             })
+            rebuild_from_broker(trading_client, day_state, now)
 
         now_t = now.time()
 
