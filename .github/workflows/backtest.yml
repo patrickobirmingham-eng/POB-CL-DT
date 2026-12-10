@@ -34,6 +34,7 @@ on:
           - research-momentum-intervals
           - research-momentum-take-profit
           - research-momentum-exit-checks
+          - research-orb-data
           - in-play
           - settings
           - market-filter
@@ -65,6 +66,11 @@ jobs:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: |
+          if [ "${{ inputs.comparison }}" = "research-orb-data" ]; then
+            # Pull regular-session minute bars for the ORB watchlist + QQQ/SPY for offline ORB research
+            python research_orb_data.py --days "${{ inputs.days }}"
+            exit 0
+          fi
           if [ "${{ inputs.comparison }}" = "research-veto-replay" ]; then
             # Replay the AI filter's vetoed ORB trades on real minute bars (days input unused)
             python research_veto_replay.py ${{ inputs.date && format('--date {0}', inputs.date) || '' }} --equity "${{ inputs.equity }}"
@@ -113,3 +119,12 @@ jobs:
             backtest_*.csv
             research_*.csv
           if-no-files-found: ignore
+
+      - name: Upload ORB research data
+        if: inputs.comparison == 'research-orb-data'
+        uses: actions/upload-artifact@v4
+        with:
+          name: orb-data
+          path: orb_data/
+          retention-days: 7
+          if-no-files-found: error
