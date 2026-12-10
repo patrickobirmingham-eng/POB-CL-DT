@@ -112,7 +112,7 @@ jobs:
           fi
           if [ "${{ inputs.comparison }}" = "research-momentum-timing" ]; then
             # Entry/exit timing variants for QQQ momentum, 2016 to now (days input unused)
-            python research_momentum_timing.py --start 2016-01-01
+            python research_momentum_timing.py --start 2016-01-01 ${{ inputs.date == 'robust' && '--robust' || '' }}
             exit 0
           fi
           if [ "${{ inputs.comparison }}" = "research-momentum-exit-checks" ]; then

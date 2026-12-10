@@ -96,6 +96,19 @@ VARIANTS = [
 ]
 
 
+LIVE = replace(BASE, name="Live today (current rules, flat at 15:45)", flatten="15:45")
+ROBUST = [
+    LIVE,
+    replace(LIVE, name="Exit needs 2 checks in a row, flat 15:45", exit_confirm=2),
+    replace(LIVE, name="Exit needs 3 checks in a row, flat 15:45", exit_confirm=3),
+    replace(LIVE, name="Exits checked every 15 min, need 2 in a row", exits=times("10:00", "15:30", 15), exit_confirm=2),
+    replace(LIVE, name="Exits checked every 15 min, need 3 in a row", exits=times("10:00", "15:30", 15), exit_confirm=3),
+    replace(LIVE, name="Exits checked hourly 10:30-15:30 (other phase)", exits=times("10:30", "15:30", 60)),
+    replace(LIVE, name="Exits checked hourly 10:00-15:00", exits=times("10:00", "15:00", 60)),
+    replace(LIVE, name="Exit needs 2 in a row, filled 1 min late", exit_confirm=2, delay=1),
+]
+
+
 def fetch(start):
     from dotenv import load_dotenv
     load_dotenv()
@@ -229,6 +242,7 @@ def evaluate(days, v):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", default="2016-01-01")
+    ap.add_argument("--robust", action="store_true", help="follow-up checks on the slower-exit result")
     args = ap.parse_args()
     m = pd.read_pickle(DATA) if os.path.exists(DATA) else fetch(args.start)
     days = prepare(m)
@@ -249,12 +263,12 @@ def main():
         "After pub., 2x costs | Last 12 mo Sharpe | Profitable years | Verdict |")
     out("|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|")
     res = []
-    for k, v in enumerate(VARIANTS):
+    for k, v in enumerate(ROBUST if args.robust else VARIANTS):
         r = evaluate(days, v)
         res.append(r)
         b = res[0]
         verdict = ""
-        if k and not v.name.startswith("(check)"):
+        if k and not v.name.startswith("(check)") and not args.robust:
             better = (r["all"]["sharpe"] >= b["all"]["sharpe"] + 0.10 and r["oos"]["sharpe"] >= b["oos"]["sharpe"] + 0.20
                       and r["oos2"]["sharpe"] >= b["oos2"]["sharpe"] and r["yp"] >= b["yp"])
             safer = (r["all"]["sharpe"] >= b["all"]["sharpe"] and r["oos"]["sharpe"] >= b["oos"]["sharpe"]
@@ -264,6 +278,24 @@ def main():
         out(f"| {k} | {v.name} | {r['n']} | {r['all']['ret']:+.1%} | {r['all']['sharpe']:.2f} | {r['all']['dd']:.1%} | "
             f"{r['oos']['ret']:+.1%} | {r['oos']['sharpe']:.2f} | {r['oos2']['sharpe']:.2f} | {r['y12']['sharpe']:.2f} | "
             f"{r['yp']}/{r['yn']} | {verdict} |")
+    if args.robust:
+        out()
+        out("Per year: P&L as % of equity (Sharpe)")
+        out()
+        sel = ROBUST[:2]
+        per = []
+        for v in sel:
+            _, d = simulate(days, v)
+            d["year"] = d["date"].str[:4]
+            per.append({y: stats(g) for y, g in d.groupby("year")})
+        out("| Year | " + " | ".join(v.name for v in sel) + " |")
+        out("|---|" + "---:|" * len(sel))
+        for y in per[0]:
+            out(f"| {y} | " + " | ".join(f"{p[y]['ret']:+.1%} ({p[y]['sharpe']:.2f})" for p in per) + " |")
+        for v in sel:
+            _, d = simulate(days, v)
+            out(f"- {v.name}: worst day {d['pnl'].min() / EQUITY:+.2%}, best day {d['pnl'].max() / EQUITY:+.2%}, "
+                f"losing days {(d['pnl'] < 0).mean():.0%}")
     out()
     out("BETTER = overall Sharpe +0.10 and after-publication Sharpe +0.20 vs current, no worse with 2x costs, at "
         "least as many profitable years. LOWER RISK = no Sharpe worse anywhere, same years, max drawdown at most "
