@@ -113,6 +113,10 @@ MOMENTUM_SYMBOL = "QQQ"
 MOMENTUM_TARGET_VOL = 0.01
 MOMENTUM_MAX_LEVERAGE = 2.0
 MOMENTUM_ALLOW_SHORTS = True
+# Close only once the exit line has been crossed at this many 30-minute checks
+# in a row (1 = the published rule). 2 was better in every test in
+# research_momentum_timing.py (Sharpe 1.19 -> 1.37, max drawdown 20% -> 15%).
+MOMENTUM_EXIT_CONFIRM_CHECKS = 2
 
 # --- Time stop -------------------------------------------------------------
 FLATTEN_TIME = "15:45"              # ET — close everything by this time, no exceptions
@@ -172,7 +176,7 @@ _OVERRIDABLE_KEYS = {
     "BACKTEST_COMMISSION_PER_TRADE", "NTFY_ENABLED", "NTFY_TOPIC",
     "AI_FILTER_MODE", "AI_MIN_CONFIDENCE", "AI_MAX_STOP_PCT",
     "MOMENTUM_ENABLED", "MOMENTUM_SYMBOL", "MOMENTUM_TARGET_VOL", "MOMENTUM_MAX_LEVERAGE",
-    "MOMENTUM_ALLOW_SHORTS", "ORB_ENABLED",
+    "MOMENTUM_ALLOW_SHORTS", "MOMENTUM_EXIT_CONFIRM_CHECKS", "ORB_ENABLED",
 }
 
 

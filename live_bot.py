@@ -338,9 +338,14 @@ def run_momentum(trading_client, data_client, day_state, positions, now, equity)
     held = next((p for p in positions if p.symbol == sym), None)
     qty = float(held.qty) if held is not None else 0.0
     position = 1 if qty > 0 else (-1 if qty < 0 else 0)
-    exit_now, new_side = momentum_strategy.decide(position, price, upper, lower, vwap,
-                                                  bool(config.MOMENTUM_ALLOW_SHORTS))
+    confirm = int(getattr(config, "MOMENTUM_EXIT_CONFIRM_CHECKS", 1) or 1)
+    exit_now, new_side, strikes = momentum_strategy.decide_confirmed(
+        position, price, upper, lower, vwap, bool(config.MOMENTUM_ALLOW_SHORTS),
+        strikes=int(day_state.get("momentum_exit_strikes", 0)) if position else 0, confirm=confirm)
+    day_state["momentum_exit_strikes"] = strikes
     note = f"price {price:.2f}, band {lower:.2f}-{upper:.2f}, VWAP {vwap:.2f}"
+    if position and strikes and not exit_now:
+        log(f"Momentum {slot}: {sym} crossed its exit line ({strikes}/{confirm} checks); holding ({note}).")
     try:
         if exit_now:
             trading_client.close_position(sym)
@@ -768,6 +773,7 @@ def load_state(path: str):
         "ai_vetoed": (set(raw.get("ai_vetoed", []))
                       if raw.get("ai_context_version") == AI_CONTEXT_VERSION else set()),
         "momentum_done": set(raw.get("momentum_done", [])),
+        "momentum_exit_strikes": int(raw.get("momentum_exit_strikes", 0)),
     }
 
 
@@ -825,6 +831,7 @@ def save_state(path: str, day_state: dict):
         "ai_vetoed": sorted(day_state.get("ai_vetoed", set())),
         "ai_context_version": AI_CONTEXT_VERSION,
         "momentum_done": sorted(day_state.get("momentum_done", set())),
+        "momentum_exit_strikes": int(day_state.get("momentum_exit_strikes", 0)),
     }
     with open(path, "w") as f:
         json.dump(serializable, f, indent=2)
@@ -869,6 +876,7 @@ def main():
             "last_tightened_at": {},  # symbol -> ISO timestamp of last take-profit tighten
             "ai_vetoed": set(),       # symbols the AI filter vetoed today (not re-asked)
             "momentum_done": set(),   # momentum check slots already acted on today
+            "momentum_exit_strikes": 0,  # momentum checks in a row showing an exit
         }
 
     flatten_t = strategy.flatten_time()
@@ -908,7 +916,7 @@ def main():
                 "trade_count": 0, "starting_equity": float(trading_client.get_account().equity),
                 "flattened": False, "notional_deployed_today": 0.0,
                 "trade_meta": {}, "breakeven_moved": set(), "last_tightened_at": {},
-                "ai_vetoed": set(), "momentum_done": set(),
+                "ai_vetoed": set(), "momentum_done": set(), "momentum_exit_strikes": 0,
             })
             rebuild_from_broker(trading_client, day_state, now)
 

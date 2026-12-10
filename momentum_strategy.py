@@ -16,6 +16,8 @@ so the two can never drift apart — the same idea as strategy.py for ORB.
     flat:  price > upper -> long;  price < lower -> short
     long:  exit if price < max(upper, VWAP), then short if price < lower
     short: exit if price > min(lower, VWAP), then long if price > upper
+  Live (decide_confirmed, MOMENTUM_EXIT_CONFIRM_CHECKS = 2): an exit only
+  happens once its condition has shown at 2 checks in a row.
   Flat by the close. Shares = equity * min(max_leverage, target_vol / daily_vol) / open.
 """
 from datetime import datetime, timedelta
@@ -113,3 +115,28 @@ def decide(position: int, price: float, upper: float, lower: float, vwap: float,
         # two fills of spread/slippage, so keep holding instead.
         return False, 0
     return exit_now, new_side
+
+
+def decide_confirmed(position: int, price: float, upper: float, lower: float, vwap: float,
+                     allow_shorts: bool = True, strikes: int = 0, confirm: int = 1):
+    """decide() with a slower exit: an open position is only closed once the
+    exit line has been crossed at `confirm` checks in a row (1 = decide()).
+    strikes: how many checks in a row so far showed the exit (carry it between
+    checks; 0 when flat). Returns (exit_now, new_side, strikes).
+
+    Research (research_momentum_timing.py, QQQ 2016-2026, flat at 15:45):
+    confirm=2 raised Sharpe 1.19 -> 1.37 and cut max drawdown 20% -> 15%;
+    better after publication, with 2x costs and over the last 12 months, and
+    it held with 15-minute checks and with 3 checks in a row. A single check
+    below the line was often a dip that the trend resumed from."""
+    if position == 0:
+        exit_now, new_side = decide(0, price, upper, lower, vwap, allow_shorts)
+        return exit_now, new_side, 0
+    hit = price < max(upper, vwap) if position > 0 else price > min(lower, vwap)
+    strikes = strikes + 1 if hit else 0
+    if strikes < max(1, int(confirm)):
+        return False, 0, strikes
+    exit_now, new_side = decide(position, price, upper, lower, vwap, allow_shorts)
+    if not exit_now:
+        return False, 0, strikes   # same-side signal: keep holding (see decide)
+    return True, new_side, 0

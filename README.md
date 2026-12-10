@@ -40,7 +40,12 @@ Every 30 minutes from 10:00 to 15:30 ET the bot compares QQQ's price with its "n
 area": the open (gap-adjusted) +/- the average size of the move from the open at that
 time of day over the last 14 sessions. Above the band -> long; below -> short; the
 position is exited when price crosses back through the band or VWAP (trailing stop),
-and everything is flat by the close. Size targets a daily volatility (settings
+and everything is flat by the close. Since December 2026 the exit must show at 2 checks
+in a row (`MOMENTUM_EXIT_CONFIRM_CHECKS`): in `research_momentum_timing.py` (QQQ
+2016-2026, 18 timing variants) this raised Sharpe from 1.19 to 1.37 and cut the max
+drawdown from 20% to 15%, and it held after publication, with doubled costs, over the
+last 12 months, with 15-minute checks and with 3 checks in a row. No change to entry
+timing beat the current schedule. Size targets a daily volatility (settings
 `MOMENTUM_*`). The same code (`momentum_strategy.py`) drives the backtest
 (`research_spy_momentum.py`) and the live bot.
 
