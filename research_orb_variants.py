@@ -33,6 +33,7 @@ import pandas as pd
 M = 390                      # minutes 09:30..15:59
 FLAT_IDX = 375               # 15:45
 LOOKBACK = 14
+LIVE_START = "2026-09-23"    # first live paper ORB trade, to compare the simulation with real fills
 
 
 @dataclass(frozen=True)
@@ -266,7 +267,7 @@ def stats(tr):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="orb_data")
-    ap.add_argument("--only", default="")
+    ap.add_argument("--only", default="", help="comma list of variant numbers (0 = live rules)")
     ap.add_argument("--split", type=float, default=0.6, help="fraction of days used as in-sample")
     args = ap.parse_args()
     dates, data = load(args.data)
@@ -274,15 +275,15 @@ def main():
     cut = dates[int(len(dates) * args.split)]
     print(f"{len(data) - 2} stocks, {len(dates)} days {dates[0]} .. {dates[-1]}; out-of-sample from {cut}")
     print(f"market days: {md.mkt.value_counts().to_dict()}\n")
-    only = {s.strip() for s in args.only.split(",") if s.strip()}
+    only = {int(x) for x in args.only.split(",") if x.strip()}
     rows = []
-    for v in VARIANTS:
-        if only and v.name not in only:
+    for i, v in enumerate(VARIANTS):
+        if only and i not in only:
             continue
         tr = simulate(v, dates, data)
         tr2 = simulate(replace(v, slip=2 * v.slip), dates, data)
         if tr.empty:
-            print(f"{v.name}: no trades"); continue
+            print(f"[{i}] {v.name}: no trades"); continue
         tr = tr.merge(md, on="date")
         tr2 = tr2.merge(md, on="date")
         ins, oos = tr[tr.date < cut], tr[tr.date >= cut]
@@ -290,15 +291,16 @@ def main():
                    is_avgR=stats(ins)["avgR"], oos_avgR=stats(oos)["avgR"], oos_n=len(oos),
                    up_avgR=stats(tr[tr.mkt == "up"])["avgR"], down_avgR=stats(tr[tr.mkt == "down"])["avgR"],
                    flat_avgR=stats(tr[tr.mkt == "flat"])["avgR"], cost2x_avgR=stats(tr2)["avgR"],
-                   oos_cost2x_avgR=stats(tr2[tr2.date >= cut])["avgR"])
+                   oos_cost2x_avgR=stats(tr2[tr2.date >= cut])["avgR"],
+                   live_period_avgR=stats(tr[tr.date >= LIVE_START])["avgR"])
         daily = tr.groupby("date").R.sum().reindex(md.date, fill_value=0)
         row["sharpe"] = daily.mean() / daily.std() * np.sqrt(252) if daily.std() else 0
         rows.append(row)
         tr.to_csv(f"research_orb_{len(rows):02d}.csv", index=False)
-        print(f"{v.name}\n  n={row['all_n']} avgR={row['all_avgR']:+.3f} win={row['all_win']:.0%} pf={row['all_pf']:.2f} "
+        print(f"[{i}] {v.name}\n  n={row['all_n']} avgR={row['all_avgR']:+.3f} win={row['all_win']:.0%} pf={row['all_pf']:.2f} "
               f"Sharpe={row['sharpe']:.2f} | in-sample {row['is_avgR']:+.3f} out-of-sample {row['oos_avgR']:+.3f} "
               f"| up {row['up_avgR']:+.3f} down {row['down_avgR']:+.3f} flat {row['flat_avgR']:+.3f} "
-              f"| 2x costs {row['cost2x_avgR']:+.3f}", flush=True)
+              f"| 2x costs {row['cost2x_avgR']:+.3f} | since {LIVE_START} {row['live_period_avgR']:+.3f}", flush=True)
     pd.DataFrame(rows).to_csv("research_orb_summary.csv", index=False)
 
 
