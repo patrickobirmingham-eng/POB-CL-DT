@@ -1,9 +1,9 @@
 {
-  "date": null,
+  "date": "2026-12-11",
   "opening_ranges": {},
   "traded_today": [],
   "trade_count": 0,
-  "starting_equity": null,
+  "starting_equity": 1025866.36,
   "flattened": false,
   "notional_deployed_today": 0.0,
   "trade_meta": {},
@@ -11,6 +11,13 @@
   "last_tightened_at": {},
   "ai_vetoed": [],
   "ai_context_version": 2,
-  "momentum_done": [],
+  "momentum_done": [
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:30",
+    "12:00",
+    "12:30"
+  ],
   "momentum_exit_strikes": 0
 }
