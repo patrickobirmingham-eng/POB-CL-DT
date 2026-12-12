@@ -1,29 +1,16 @@
 {
-  "date": "2026-12-11",
+  "date": null,
   "opening_ranges": {},
   "traded_today": [],
   "trade_count": 0,
-  "starting_equity": 1025866.36,
-  "flattened": true,
+  "starting_equity": null,
+  "flattened": false,
   "notional_deployed_today": 0.0,
   "trade_meta": {},
   "breakeven_moved": [],
   "last_tightened_at": {},
   "ai_vetoed": [],
   "ai_context_version": 2,
-  "momentum_done": [
-    "10:00",
-    "10:30",
-    "11:00",
-    "11:30",
-    "12:00",
-    "12:30",
-    "13:00",
-    "13:30",
-    "14:00",
-    "14:30",
-    "15:00",
-    "15:30"
-  ],
-  "momentum_exit_strikes": 1
+  "momentum_done": [],
+  "momentum_exit_strikes": 0
 }
