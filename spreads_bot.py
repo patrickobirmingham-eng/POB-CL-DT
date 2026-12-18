@@ -23,6 +23,7 @@ import csv
 import json
 import math
 import os
+import re
 import sys
 import time
 from datetime import date, datetime, timedelta
@@ -270,12 +271,15 @@ def load_earnings(today, settings, refresh=True):
                     break
         d += timedelta(days=1)
     ok = ok_days >= 30
-    if not ok and cache.get("ok") and cache.get("fetched"):
-        age = (today - date.fromisoformat(cache["fetched"])).days
-        if age <= 4:   # a few days old is still a usable earnings calendar
-            log(f"earnings calendar: using the {cache['fetched']} calendar instead")
-            dates, ok = cache.get("dates", {}), True
-    cache = {"fetched": today.isoformat(), "ok": ok, "dates": dates}
+    good = cache.get("good") or ({"fetched": cache["fetched"], "dates": cache.get("dates", {})}
+                                 if cache.get("ok") and cache.get("fetched") else None)
+    if ok:
+        good = {"fetched": today.isoformat(), "dates": dates}
+    elif good and (today - date.fromisoformat(good["fetched"])).days <= 4:
+        # a few days old is still a usable earnings calendar
+        log(f"earnings calendar: using the {good['fetched']} calendar instead")
+        dates, ok = good.get("dates", {}), True
+    cache = {"fetched": today.isoformat(), "ok": ok, "dates": dates, "good": good}
     with open(EARNINGS_FILE, "w") as f:
         json.dump(cache, f, indent=2)
     log(f"earnings calendar: {ok_days} days fetched, {len(dates)} watchlist dates found")
@@ -554,6 +558,22 @@ def handle_pending(broker, st, now):
                 apply_fill(st, p, o, now)
 
 
+def adopt_orphan_orders(st, p, sp, err):
+    """A run cut off between placing a close and saving state (2026-12-18: the job hit its time limit)
+    leaves that order working but untracked; the next close is then rejected with "insufficient qty
+    available ... held_for_orders". Track the working order(s) again so the next run checks/re-prices
+    them (handle_pending) and records the fill with its real price."""
+    msg = str(err)
+    if not p or p.get("kind") != "close" or p.get("spread_id") != sp["id"] or "insufficient qty" not in msg:
+        return []
+    m = re.search(r'"related_orders"\s*:\s*\[([^\]]*)\]', msg)
+    ids = re.findall(r'"([0-9a-f-]{36})"', m.group(1)) if m else []
+    new = [oid for oid in ids if oid not in st["pending"]]
+    for oid in new:
+        st["pending"][oid] = dict(p)
+    return new
+
+
 def apply_fill(st, p, o, now):
     legs = o["legs"]
     filled = int(o["filled_qty"] or 0) or None
@@ -628,6 +648,7 @@ def run(broker, settings, dry=False, now=None):
         qs = broker.quotes(syms)
         prices = {}
         for sp in list(st["spreads"].values()):
+            p = None
             try:
                 if sp["symbol"] not in prices:
                     try:
@@ -726,6 +747,11 @@ def run(broker, settings, dry=False, now=None):
                 # One bad spread must not stop the run (2026-11-20: Alpaca rejected SNDK's close with
                 # "contract is not active" and the crash left every other spread unmanaged and the state
                 # unsaved for each run). Log it, flag it on the dashboard once a day, carry on.
+                adopted = adopt_orphan_orders(st, p, sp, e)
+                if adopted:
+                    log(f"{sp['symbol']}: close order(s) {', '.join(adopted)} left working by an earlier run - "
+                        f"tracking them again instead of placing a new one")
+                    continue
                 log(f"ERROR managing {sp['symbol']}: {e}")
                 flag = f"{sp['id']}:{today.isoformat()}"
                 if sp.get("error_flag") != flag:
