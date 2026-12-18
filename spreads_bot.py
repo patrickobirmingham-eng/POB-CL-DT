@@ -247,21 +247,34 @@ def load_earnings(today, settings, refresh=True):
            "Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com",
            "Referer": "https://www.nasdaq.com/"}
     d = today
+    fails = 0
     for _ in range(62):
         if d.weekday() < 5:
             try:
                 r = requests.get(f"https://api.nasdaq.com/api/calendar/earnings?date={d.isoformat()}",
-                                 headers=hdr, timeout=15)
+                                 headers=hdr, timeout=10)
                 rows = ((r.json().get("data") or {}).get("rows")) or []
                 ok_days += 1
+                fails = 0
                 for row in rows:
                     s = (row.get("symbol") or "").upper()
                     if s in wanted and s not in dates:
                         dates[s] = d.isoformat()
             except Exception as e:
                 log(f"earnings fetch {d}: {e}")
+                fails += 1
+                # 2026-12-18: Nasdaq timed out on every day; 44 x 15 s pushed the run past the job's
+                # 14-minute limit, so it was cancelled before saving state (orders placed, not recorded).
+                if fails >= 3:
+                    log("earnings calendar: Nasdaq not answering - giving up for today")
+                    break
         d += timedelta(days=1)
     ok = ok_days >= 30
+    if not ok and cache.get("ok") and cache.get("fetched"):
+        age = (today - date.fromisoformat(cache["fetched"])).days
+        if age <= 4:   # a few days old is still a usable earnings calendar
+            log(f"earnings calendar: using the {cache['fetched']} calendar instead")
+            dates, ok = cache.get("dates", {}), True
     cache = {"fetched": today.isoformat(), "ok": ok, "dates": dates}
     with open(EARNINGS_FILE, "w") as f:
         json.dump(cache, f, indent=2)
@@ -727,6 +740,7 @@ def run(broker, settings, dry=False, now=None):
         # close needs (2026-11-20: the bot kept opening INTC/COIN while LITE's close was rejected for buying power).
         log(f"not opening new spreads this run: closing blocked/in progress for {', '.join(closing) or 'buying power'}")
     elif dry or settings["OPEN_START_ET"] <= t <= settings["OPEN_END_ET"]:
+        save_state(st)   # record the closes placed above before the (slower) scan for new spreads
         open_new(broker, settings, st, today, now, dry)
     save_state(st)
     return st
