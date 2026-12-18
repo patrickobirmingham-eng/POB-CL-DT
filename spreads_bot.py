@@ -212,6 +212,17 @@ class Broker:
                 "filled_qty": float(o.filled_qty or 0), "legs": legs,
                 "avg": float(o.filled_avg_price or 0)}
 
+    def parent_order_id(self, oid):
+        """Alpaca's "related_orders" can name a LEG of a multi-leg order; cancelling or tracking a leg
+        fails ("cannot cancel individual legs of a mleg order"). Return the open parent order's id."""
+        from alpaca.trading.requests import GetOrdersRequest
+        from alpaca.trading.enums import QueryOrderStatus
+        for o in self.trading.get_orders(filter=GetOrdersRequest(status=QueryOrderStatus.OPEN, nested=True,
+                                                                  limit=500)):
+            if str(o.id) == oid or any(str(l.id) == oid for l in (o.legs or [])):
+                return str(o.id)
+        return oid
+
     def cancel(self, oid):
         try:
             self.trading.cancel_order_by_id(oid)
@@ -558,7 +569,7 @@ def handle_pending(broker, st, now):
                 apply_fill(st, p, o, now)
 
 
-def adopt_orphan_orders(st, p, sp, err):
+def adopt_orphan_orders(st, p, sp, err, broker=None):
     """A run cut off between placing a close and saving state (2026-12-18: the job hit its time limit)
     leaves that order working but untracked; the next close is then rejected with "insufficient qty
     available ... held_for_orders". Track the working order(s) again so the next run checks/re-prices
@@ -568,6 +579,11 @@ def adopt_orphan_orders(st, p, sp, err):
         return []
     m = re.search(r'"related_orders"\s*:\s*\[([^\]]*)\]', msg)
     ids = re.findall(r'"([0-9a-f-]{36})"', m.group(1)) if m else []
+    if broker is not None:
+        try:
+            ids = list(dict.fromkeys(broker.parent_order_id(oid) for oid in ids))
+        except Exception as e:
+            log(f"could not look up the parent order: {e}")
     new = [oid for oid in ids if oid not in st["pending"]]
     for oid in new:
         st["pending"][oid] = dict(p)
@@ -747,7 +763,7 @@ def run(broker, settings, dry=False, now=None):
                 # One bad spread must not stop the run (2026-11-20: Alpaca rejected SNDK's close with
                 # "contract is not active" and the crash left every other spread unmanaged and the state
                 # unsaved for each run). Log it, flag it on the dashboard once a day, carry on.
-                adopted = adopt_orphan_orders(st, p, sp, e)
+                adopted = adopt_orphan_orders(st, p, sp, e, broker)
                 if adopted:
                     log(f"{sp['symbol']}: close order(s) {', '.join(adopted)} left working by an earlier run - "
                         f"tracking them again instead of placing a new one")
