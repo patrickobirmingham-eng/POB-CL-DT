@@ -244,6 +244,9 @@ def mid(bid, ask):
 
 
 # --------------------------------------------------------------- earnings --
+EARNINGS_FALLBACK = {}   # set when today's Nasdaq fetch failed and an older calendar is in use
+
+
 def load_earnings(today, settings, refresh=True):
     """{symbol: 'YYYY-MM-DD'} next earnings date within ~60 days (Nasdaq calendar), cached daily."""
     try:
@@ -286,9 +289,11 @@ def load_earnings(today, settings, refresh=True):
                                  if cache.get("ok") and cache.get("fetched") else None)
     if ok:
         good = {"fetched": today.isoformat(), "dates": dates}
-    elif good and (today - date.fromisoformat(good["fetched"])).days <= 4:
-        # a few days old is still a usable earnings calendar
+    elif good and (today - date.fromisoformat(good["fetched"])).days <= 10:
+        # An earnings calendar up to ~10 days old is still usable: dates in the next ~6 weeks are mostly
+        # announced already. (Nasdaq timed out on every request from Dec 18 to at least Dec 21.)
         log(f"earnings calendar: using the {good['fetched']} calendar instead")
+        EARNINGS_FALLBACK["from"] = good["fetched"]
         dates, ok = good.get("dates", {}), True
     cache = {"fetched": today.isoformat(), "ok": ok, "dates": dates, "good": good}
     with open(EARNINGS_FILE, "w") as f:
@@ -887,6 +892,10 @@ def open_new(broker, settings, st, today, now, dry):
                 event(st, "warning", msg)
             return
     earnings, earn_ok = load_earnings(today, settings) if settings["AVOID_EARNINGS"] else ({}, True)
+    if EARNINGS_FALLBACK.get("from") and st.get("earnings_warned") != today.isoformat():
+        st["earnings_warned"] = today.isoformat()
+        event(st, "warning", f"Nasdaq earnings calendar not answering - using the {EARNINGS_FALLBACK['from']} "
+                             f"calendar (usable up to 10 days old)")
     skipped = {}
     # Owner decision 2026-11-24: cap groups of related sectors (chips/AI/memory moved together on Nov 5,
     # Nov 17-20) and don't re-open a stock the bot stopped out of today (HOOD Nov 17, AMD/SKHY Nov 20).
