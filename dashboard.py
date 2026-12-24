@@ -1015,6 +1015,15 @@ def generate(client=None):
     stats_trades_json = json.dumps([[t["transaction_date"].astimezone(ET).strftime("%Y-%m-%d"),
                                      1 if t["symbol"] == momentum_symbol else 0, round(t["pl"], 2)]
                                     for t in closed_trades])
+    # The account as of this build, for the Equity / Cash / Buying Power / Open
+    # Positions cards when one strategy is picked (see renderAccountCards).
+    account_json = json.dumps({
+        "equity": float(account.equity), "cash": float(account.cash),
+        "buying_power": float(account.buying_power),
+        "multiplier": float(getattr(account, "multiplier", None) or 1),
+        "positions": [{"symbol": p.symbol, "cost_basis": float(p.cost_basis or 0),
+                       "market_value": float(p.market_value or 0)} for p in positions],
+    })
     # Three versions (both strategies / QQQ momentum only / day trading only), each with its own Y scale;
     # the two checkboxes above the chart pick which one shows (owner request 2026-11-25).
     daily_pl_chart_html = (
@@ -1495,10 +1504,10 @@ def generate(client=None):
     </div>
 
     <div class="cards">
-      <div class="card primary"><div class="label">Equity</div><div class="value">{fmt_money(account.equity)}</div></div>
-      <div class="card"><div class="label">Cash</div><div class="value">{fmt_money(account.cash)}</div></div>
-      <div class="card"><div class="label">Buying Power</div><div class="value">{fmt_money(account.buying_power)}</div></div>
-      <div class="card"><div class="label">Open Positions</div><div class="value">{len(positions)}</div></div>
+      <div class="card primary" id="equityCard"><div class="label">Equity</div><div class="value">{fmt_money(account.equity)}</div></div>
+      <div class="card" id="cashCard"><div class="label">Cash</div><div class="value">{fmt_money(account.cash)}</div></div>
+      <div class="card" id="buyingPowerCard"><div class="label">Buying Power</div><div class="value">{fmt_money(account.buying_power)}</div></div>
+      <div class="card" id="openPositionsCard"><div class="label">Open Positions</div><div class="value">{len(positions)}</div></div>
       {realized_card}
       {avg_daily_card}
       {est_annual_card}
@@ -1932,17 +1941,63 @@ def generate(client=None):
 
     // The Realized P&L / Avg. Daily Profit / Est. Annual / Win Rate / Closed
     // Trades cards follow the date range last picked in any table's date filter.
+    // They, and the account cards, also follow the QQQ momentum / Day trading
+    // checkboxes on the Daily Profit / (Loss) chart.
     const STATS_TRADES = {stats_trades_json};
+    const MOMENTUM_SYMBOL = {json.dumps(momentum_symbol)};
+    let ACCOUNT = {account_json};  // replaced by the live Refresh
+    let statsTable = 'closedTable';
+    function strategyView() {{
+      const q = document.getElementById('plShowQqq'), o = document.getElementById('plShowOrb');
+      if (!q || !o || q.checked === o.checked) return 'both';
+      return q.checked ? 'qqq' : 'orb';
+    }}
+    // Both strategies trade one shared account, so there is no separate balance
+    // for each. With one picked, show the account as if the other had never
+    // traded: take out the other's closed P&L and its open positions.
+    function renderAccountCards() {{
+      const view = strategyView(), a = ACCOUNT;
+      const mine = isQqq => view === 'both' || (view === 'qqq') === !!isQqq;
+      let equity = a.equity, cash = a.cash, bp = a.buying_power, open = 0;
+      STATS_TRADES.forEach(x => {{
+        if (mine(x[1])) return;
+        equity -= x[2]; cash -= x[2]; bp -= x[2] * a.multiplier;
+      }});
+      a.positions.forEach(p => {{
+        if (mine(p.symbol === MOMENTUM_SYMBOL)) {{ open++; return; }}
+        const pl = p.market_value - p.cost_basis;
+        equity -= pl; cash += p.cost_basis;
+        bp += Math.abs(p.market_value) - pl * a.multiplier;
+      }});
+      const name = view === 'qqq' ? 'QQQ momentum' : 'Day trading';
+      const tip = view === 'both' ? '' : "Estimate: the shared account without the other strategy's profit / (loss) since {STATS_START_DATE}";
+      const set = (cid, label, text, est) => {{
+        const c = document.getElementById(cid);
+        c.querySelector('.label').textContent = label + (est && view !== 'both' ? ' (est.)' : '');
+        c.querySelector('.value').textContent = text;
+        c.title = view === 'both' ? '' : est ? tip : name + ' positions only';
+      }};
+      set('equityCard', 'Equity', fmtMoneyJS(equity), true);
+      set('cashCard', 'Cash', fmtMoneyJS(cash), true);
+      set('buyingPowerCard', 'Buying Power', fmtMoneyJS(bp), true);
+      set('openPositionsCard', 'Open Positions', open, false);
+    }}
     function updateStats(id) {{
       const el = dfEl(id);
       if (!el) return;
+      statsTable = id;
+      const view = strategyView();
       const sel = el.querySelector('.df-range');
       const from = el.querySelector('.df-from').value, to = el.querySelector('.df-to').value;
       const tr = STATS_TRADES.filter(([d]) => (!from || d >= from) && (!to || d <= to));
       const sum = f => tr.reduce((a, x) => a + (f(x) ? x[2] : 0), 0);
       const total = sum(() => true), qqq = sum(x => x[1]), orb = total - qqq;
       const nQqq = tr.filter(x => x[1]).length, nOrb = tr.length - nQqq;
-      const days = new Set(tr.map(x => x[0])).size, wins = tr.filter(x => x[2] > 0).length;
+      // The picked strategy's trades and P&L (all of them when both show). Avg. Daily
+      // divides by every trading day, the same as the breakdown pop-up does.
+      const vt = view === 'both' ? tr : tr.filter(x => !!x[1] === (view === 'qqq'));
+      const vTotal = view === 'qqq' ? qqq : view === 'orb' ? orb : total;
+      const days = new Set(tr.map(x => x[0])).size, wins = vt.filter(x => x[2] > 0).length;
       const period = sel.value === 'custom' ? (from || 'start') + ' to ' + (to || 'now') : sel.options[sel.selectedIndex].text;
       const cls = v => v >= 0 ? 'pos' : 'neg';
       const pop = (scale, note) => {{
@@ -1962,17 +2017,18 @@ def generate(client=None):
         c.innerHTML = '<div class="label">' + label + '</div><div class="value ' + (v === null ? '' : cls(v)) + '">' +
           (v === null ? '—' : fmtMoneyJS(v)) + '</div>' + pop(scale, note);
       }};
-      const avg = days ? total / days : null;
-      plCard('realizedCard', 'Realized P&amp;L', tr.length ? total : 0, 1,
+      const avg = days ? vTotal / days : null;
+      plCard('realizedCard', 'Realized P&amp;L', vTotal, 1,
         nQqq + ' QQQ momentum and ' + nOrb + ' day trading closed trades (' + period + ')');
       plCard('avgDailyCard', 'Avg. Daily Profit', avg, days ? 1 / days : 0,
         "Each strategy's realized P&amp;L divided by the " + days + ' trading days with closed trades (' + period + ')');
       plCard('estAnnualCard', 'Est. Annual Realized P&amp;L', avg === null ? null : avg * 252, days ? 252 / days : 0,
         'Avg. Daily Profit x 252 trading days a year (' + period + ')');
-      document.querySelector('#winRateCard .value').textContent = tr.length ? Math.round(wins / tr.length * 100) + '%' : '—';
-      document.querySelector('#closedTradesCard .value').textContent = tr.length;
+      document.querySelector('#winRateCard .value').textContent = vt.length ? Math.round(wins / vt.length * 100) + '%' : '—';
+      document.querySelector('#closedTradesCard .value').textContent = vt.length;
       dfSave(id);
       document.getElementById('statsRange').textContent =
+        (view === 'qqq' ? 'QQQ momentum only. ' : view === 'orb' ? 'Day trading only. ' : '') +
         'Realized P&L, Avg. Daily Profit, Est. Annual Realized P&L, Win Rate and Closed Trades: ' + period +
         (sel.value === 'custom' ? '' : from || to ? ' (' + (from || 'start') + ' to ' + (to || 'now') + ')' : ', all trades since {STATS_START_DATE}');
     }}
@@ -2095,13 +2151,16 @@ def generate(client=None):
       const KEY = 'dayDashPlView';
       try {{ const v = JSON.parse(localStorage.getItem(KEY) || '{{}}'); q.checked = !!v.qqq; o.checked = !!v.orb; }} catch (e) {{}}
       function show() {{
-        const view = (q.checked && !o.checked) ? 'qqq' : (o.checked && !q.checked) ? 'orb' : 'both';
+        const view = strategyView();
         document.querySelectorAll('.pl-view').forEach(el => {{ el.hidden = el.getAttribute('data-view') !== view; }});
         const net = document.querySelector('.pl-net-key');
         if (net) net.style.display = view === 'both' ? '' : 'none';
         try {{ localStorage.setItem(KEY, JSON.stringify({{qqq: q.checked, orb: o.checked}})); }} catch (e) {{}}
+        renderAccountCards();
       }}
-      q.addEventListener('change', show); o.addEventListener('change', show);
+      // On load dfRestore() fills the trade cards, once the saved date range is back.
+      const pick = () => {{ show(); updateStats(statsTable); }};
+      q.addEventListener('change', pick); o.addEventListener('change', pick);
       show();
     }})();
 
@@ -2640,10 +2699,14 @@ def generate(client=None):
         const data = await resp.json();
         if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
 
-        document.querySelector('.card:nth-child(1) .value').textContent = fmtMoneyJS(data.account.equity);
-        document.querySelector('.card:nth-child(2) .value').textContent = fmtMoneyJS(data.account.cash);
-        document.querySelector('.card:nth-child(3) .value').textContent = fmtMoneyJS(data.account.buying_power);
-        document.querySelector('.card:nth-child(4) .value').textContent = (data.positions || []).length;
+        ACCOUNT = {{
+          equity: Number(data.account.equity), cash: Number(data.account.cash),
+          buying_power: Number(data.account.buying_power), multiplier: ACCOUNT.multiplier,
+          positions: (data.positions || []).map(p => ({{
+            symbol: p.symbol, cost_basis: Number(p.cost_basis) || 0, market_value: Number(p.market_value) || 0,
+          }})),
+        }};
+        renderAccountCards();
 
         document.querySelector('#openOrdersTable tbody').innerHTML = buildOpenOrdersRows(data.orders, data.names, data.positions, data.snapshots);
         document.querySelector('#positionsTable tbody').innerHTML = buildPositionsRows(data.positions, data.names);
