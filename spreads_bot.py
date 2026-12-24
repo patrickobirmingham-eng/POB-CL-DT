@@ -244,6 +244,7 @@ def mid(bid, ask):
 
 
 # --------------------------------------------------------------- earnings --
+EARNINGS_FALLBACK_MAX_DAYS = 21
 EARNINGS_FALLBACK = {}   # set when today's Nasdaq fetch failed and an older calendar is in use
 
 
@@ -289,9 +290,10 @@ def load_earnings(today, settings, refresh=True):
                                  if cache.get("ok") and cache.get("fetched") else None)
     if ok:
         good = {"fetched": today.isoformat(), "dates": dates}
-    elif good and (today - date.fromisoformat(good["fetched"])).days <= 10:
-        # An earnings calendar up to ~10 days old is still usable: dates in the next ~6 weeks are mostly
-        # announced already. (Nasdaq timed out on every request from Dec 18 to at least Dec 21.)
+    elif good and (today - date.fromisoformat(good["fetched"])).days <= EARNINGS_FALLBACK_MAX_DAYS:
+        # An earnings calendar a few weeks old is still usable: it covers ~62 days ahead and dates for the
+        # next weeks are mostly announced already. (Nasdaq timed out on every request from Dec 18 to at
+        # least Dec 24, 2026; 10 days -> 21 days so new stock spreads are not all skipped from Dec 28.)
         log(f"earnings calendar: using the {good['fetched']} calendar instead")
         EARNINGS_FALLBACK["from"] = good["fetched"]
         dates, ok = good.get("dates", {}), True
@@ -895,7 +897,7 @@ def open_new(broker, settings, st, today, now, dry):
     if EARNINGS_FALLBACK.get("from") and st.get("earnings_warned") != today.isoformat():
         st["earnings_warned"] = today.isoformat()
         event(st, "warning", f"Nasdaq earnings calendar not answering - using the {EARNINGS_FALLBACK['from']} "
-                             f"calendar (usable up to 10 days old)")
+                             f"calendar (usable up to {EARNINGS_FALLBACK_MAX_DAYS} days old)")
     skipped = {}
     # Owner decision 2026-11-24: cap groups of related sectors (chips/AI/memory moved together on Nov 5,
     # Nov 17-20) and don't re-open a stock the bot stopped out of today (HOOD Nov 17, AMD/SKHY Nov 20).
