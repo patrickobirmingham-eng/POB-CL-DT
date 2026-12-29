@@ -16,8 +16,8 @@
       "opened_at": "2026-11-25",
       "last_cost": 0.29,
       "cost_price": 130.88,
-      "last_price": 147.68,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_price": 148.56,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "MRNA-2027-01-15-200-094853": {
@@ -34,10 +34,10 @@
       "credit": 2.2,
       "delta": 0.177,
       "opened_at": "2026-12-08",
-      "last_cost": 1.86,
-      "cost_price": 243.295,
-      "last_price": 243.295,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 1.75,
+      "cost_price": 242.56,
+      "last_price": 242.56,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "QCOM-2027-01-22-145-100428": {
@@ -54,10 +54,10 @@
       "credit": 1.04,
       "delta": 0.196,
       "opened_at": "2026-12-17",
-      "last_cost": 0.96,
-      "cost_price": 163.095,
-      "last_price": 163.095,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 0.73,
+      "cost_price": 163.76,
+      "last_price": 163.76,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "GLW-2027-01-22-95-100513": {
@@ -74,10 +74,10 @@
       "credit": 1.17,
       "delta": 0.191,
       "opened_at": "2026-12-17",
-      "last_cost": 1.24,
-      "cost_price": 105.86,
-      "last_price": 105.86,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 1.22,
+      "cost_price": 106.07,
+      "last_price": 106.07,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "AMAT-2027-01-22-275-110607": {
@@ -94,10 +94,10 @@
       "credit": 2.45,
       "delta": 0.192,
       "opened_at": "2026-12-17",
-      "last_cost": 3.93,
-      "cost_price": 301.25,
-      "last_price": 301.25,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 3.6,
+      "cost_price": 301.09,
+      "last_price": 301.09,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "CBRS-2027-01-22-110-111859": {
@@ -114,10 +114,10 @@
       "credit": 1.35,
       "delta": 0.175,
       "opened_at": "2026-12-17",
-      "last_cost": 2.12,
-      "cost_price": 124.01,
-      "last_price": 124.01,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 2.41,
+      "cost_price": 122.6,
+      "last_price": 122.6,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "LITE-2027-01-22-545-111943": {
@@ -134,10 +134,10 @@
       "credit": 2.8,
       "delta": 0.151,
       "opened_at": "2026-12-17",
-      "last_cost": 3.92,
-      "cost_price": 627.58,
-      "last_price": 627.58,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 4.35,
+      "cost_price": 628.68,
+      "last_price": 628.68,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "SOXX-2027-01-22-123-101916": {
@@ -154,10 +154,10 @@
       "credit": 1.1,
       "delta": 0.154,
       "opened_at": "2026-12-18",
-      "last_cost": 0.68,
-      "cost_price": 141.38,
-      "last_price": 141.38,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 0.7,
+      "cost_price": 141.24,
+      "last_price": 141.24,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "SMH-2027-01-22-395-103422": {
@@ -174,10 +174,10 @@
       "credit": 2.0,
       "delta": 0.15,
       "opened_at": "2026-12-18",
-      "last_cost": 2.06,
-      "cost_price": 448.49,
-      "last_price": 448.49,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 2.08,
+      "cost_price": 448.03,
+      "last_price": 448.03,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "GDX-2027-01-22-67-103213": {
@@ -195,9 +195,9 @@
       "delta": 0.159,
       "opened_at": "2026-12-18",
       "last_cost": 0.04,
-      "cost_price": 76.33,
-      "last_price": 76.33,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "cost_price": 76.215,
+      "last_price": 76.215,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "CRWD-2027-01-22-225-104809": {
@@ -214,10 +214,10 @@
       "credit": 1.8,
       "delta": 0.18,
       "opened_at": "2026-12-18",
-      "last_cost": 1.23,
-      "cost_price": 266.2,
-      "last_price": 266.2,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 1.33,
+      "cost_price": 262.79,
+      "last_price": 262.79,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "PANW-2027-01-22-425-104900": {
@@ -234,10 +234,10 @@
       "credit": 2.5,
       "delta": 0.154,
       "opened_at": "2026-12-18",
-      "last_cost": 1.47,
-      "cost_price": 507.56,
-      "last_price": 507.56,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 1.5,
+      "cost_price": 505.13,
+      "last_price": 505.13,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "MRVL-2027-01-29-145-094921": {
@@ -254,10 +254,10 @@
       "credit": 1.45,
       "delta": 0.187,
       "opened_at": "2026-12-21",
-      "last_cost": 2.36,
-      "cost_price": 159.36,
-      "last_price": 159.36,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 2.35,
+      "cost_price": 160.295,
+      "last_price": 160.295,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "BE-2027-01-29-170-100253": {
@@ -274,10 +274,10 @@
       "credit": 2.1,
       "delta": 0.175,
       "opened_at": "2026-12-21",
-      "last_cost": 1.48,
-      "cost_price": 217.22,
-      "last_price": 217.22,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 1.6,
+      "cost_price": 217.785,
+      "last_price": 217.785,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "DELL-2027-01-29-300-095044": {
@@ -294,10 +294,10 @@
       "credit": 2.9,
       "delta": 0.187,
       "opened_at": "2026-12-23",
-      "last_cost": 3.01,
-      "cost_price": 359.57,
-      "last_price": 359.57,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 2.8,
+      "cost_price": 360.895,
+      "last_price": 360.895,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "RDDT-2027-01-29-98-104926": {
@@ -314,10 +314,10 @@
       "credit": 0.98,
       "delta": 0.167,
       "opened_at": "2026-12-23",
-      "last_cost": 1.85,
-      "cost_price": 110.53,
-      "last_price": 110.53,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 1.78,
+      "cost_price": 109.475,
+      "last_price": 109.475,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "MDB-2027-01-29-250-141632": {
@@ -335,9 +335,9 @@
       "delta": 0.194,
       "opened_at": "2026-12-23",
       "last_cost": 2.2,
-      "cost_price": 283.85,
-      "last_price": 283.85,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "cost_price": 280.97,
+      "last_price": 280.97,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "MSTR-2027-01-29-50-094812": {
@@ -354,10 +354,10 @@
       "credit": 1.08,
       "delta": 0.161,
       "opened_at": "2026-12-24",
-      "last_cost": 0.97,
-      "cost_price": 63.91,
-      "last_price": 63.91,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 0.99,
+      "cost_price": 63.74,
+      "last_price": 63.74,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "VRT-2027-01-29-160-100210": {
@@ -374,10 +374,10 @@
       "credit": 1.04,
       "delta": 0.169,
       "opened_at": "2026-12-24",
-      "last_cost": 1.6,
-      "cost_price": 186.26,
-      "last_price": 186.26,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 1.49,
+      "cost_price": 186.05,
+      "last_price": 186.05,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     },
     "RKLB-2027-01-29-47-100254": {
@@ -394,15 +394,15 @@
       "credit": 0.67,
       "delta": 0.172,
       "opened_at": "2026-12-24",
-      "last_cost": 0.95,
-      "cost_price": 56.34,
-      "last_price": 56.34,
-      "last_checked": "2026-12-29T09:45:47-05:00",
+      "last_cost": 0.77,
+      "cost_price": 56.3,
+      "last_price": 56.3,
+      "last_checked": "2026-12-29T10:01:05-05:00",
       "stop_hits": 0
     }
   },
   "pending": {
-    "ae5ee2a2-6ab8-4a0f-80d1-8669582ebe40": {
+    "57ba9596-390d-4d3f-ba28-ee715de5fd64": {
       "kind": "close",
       "spread_id": "GDX-2027-01-22-67-103213",
       "reason": "target",
