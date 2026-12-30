@@ -719,6 +719,7 @@ def run(broker, settings, dry=False, now=None):
                         continue
                     reason = "touched short strike (no roll for a credit)"
                 # close
+                far_otm = False
                 if reason == "target":      # mid, halfway, then the natural price, never above the target price
                     # (credit x (1 - TAKE_PROFIT_PCT)), so a target close always keeps the target profit. An
                     # unfilled order is cancelled next run and re-priced off the new mid; no need to chase.
@@ -736,8 +737,16 @@ def run(broker, settings, dry=False, now=None):
                     # sat unfilled for 3+ hours at natural+$0.05 while the stock fell through the short strike.
                     tries = sp.get("close_tries", 0)
                     end = max(cost, natural) + 0.05 + tries * max(0.05, 0.02 * sp["width"])
+                    px = prices.get(sp["symbol"])
+                    far_otm = (reason == "expiring" and px is not None
+                               and px > sp["short_strike"] * (1 + settings.get("STOP_STOCK_GATE_PCT", 0.05)))
+                    if far_otm:
+                        # A far out-of-the-money spread a day from expiry is worth ~nothing; don't chase a wide or
+                        # stale ask (2026-12-30: VST 28% above its short strike, mid $0.01, ladder reached $2.22
+                        # vs a $1.47 credit). Offer a few cents; if it doesn't fill it expires worthless.
+                        end = max(cost, 0.05) + 0.05
                     limits = ladder(round(cost, 2), round(min(end, sp["width"]), 2), 3)
-                if (reason != "target" and not sp.get("no_leg_out")
+                if (reason != "target" and not sp.get("no_leg_out") and not far_otm
                     and sp.get("close_tries", 0) >= settings.get("LEG_OUT_AFTER_TRIES", 4)):
                     log(f"CLOSE {sp['symbol']} ({reason}): combo close unfilled {sp['close_tries']} runs - legging out")
                     sp.setdefault("leg", {"short_qty": 0, "short_cost": 0.0, "long_qty": 0, "long_proceeds": 0.0,
